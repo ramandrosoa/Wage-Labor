@@ -47,6 +47,7 @@ zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
 
+
 N_test <- seq(40, by = 2, length.out = T_len)  
 #C_test <- seq(30, by = 3, length.out = T_len)   
 
@@ -72,54 +73,27 @@ solver <- function(w, w0, k, psi_max, N_lag, nu, alpha, theta, Z, C_prev) {
 
 ```
 
+**exit expansion**
+
+$$
+v(t) =  \max \Big(v(t-1) \ , \mathbb{1}\big[\Delta^2 N(t-1) > \epsilon_2 \cdot K \ \text{and} \ \Delta^2 N(t) > \epsilon_2 \cdot K\big]\Big)
+$$
+
+$$
+v(t) = 1 \ , \Delta^2 N(t-1) <  -\epsilon_2 \cdot K \ \text{and} \ \Delta^2 N(t) < -\epsilon_2 \cdot K  \ , \Delta N(t) > \epsilon_1 \cdot K , N(t) < (1-\delta)K
+$$
+
 ```{r}
-exit <- function(S, n_min, cnt, v, phi, n) {
+exp_phase <- function(N1, N2, N3, N4, v_prev, K, eps1, eps2, delta) {
+  d2_a <- N1 - 2*N2 + N3
+  d2_b <- N2 - 2*N3 + N4
   
-  for (t in n:T_len) {
-    p <- phi[t-1]   
-    if (S == 1 && cnt[t]>=n_min){
-      phi[t] <- (p+1) %% 4
-      cnt[t] <- 1
-      v[t] <- 0
-    } else {
-        phi[t] <- p
-        cnt[t] <- cnt[t+1]
-        v[t] <- v[t]
-        }    
-  }
+  v_new <- max(v_prev, as.numeric(d2_a > eps2*K && d2_b > eps2*K))
+  exit_flag <- (v_new == 1) && (d2_a < -eps2*K && d2_b < -eps2*K) && (N1-N2 > eps1*K) && (N1 < (1-delta)*K) 
+  
+  list(v = v_new, exit = exit_flag)
 }
 
-```
-
-
-
-```{r}
-exit_exp <- function(N, v, cnt, phi, eps1, eps2) {
-
-  n_min <- 30
-  S0 <- 0
-  c0 <- 0
-  n0 <- t0+1
-  d2 <- diff(N, differences  = 2)
-  for (t in n0:T_len) {
-    
-    p <- phi[t-1]
-    cnt[t] <- cnt[t-1] + 1 # counter increases
-    
-    second_der1 <- c(NA, NA, d2) # (N[t] - N[t-1]) - (N[t-1] - N[t-2]) at index t
-    second_der2 <- c(NA, NA, NA, d2[-length(2)]) # (N[t-1] - N[t-2]) - (N[t-2] - N[t-3]) at index t
-    if (second_der1 > eps2*K && second_der2 > eps2*K) {
-      c0 <- 1
-    }
-    v[t] <- max(v[t-1], c0) # convexity has been observed if v(t) = 1
-    
-    if (v[t]==1 && second_der1 < -eps2*K && second_der2 < -eps2*K && N[t]<K && (N[t]-N[t-1]) > eps1*K) {
-      S0 <- 1
-    }
-    
-    exit(S0, n_min, cnt, v, phi, n0)
-  }
-}
 ```
 
 ```{r}
