@@ -76,6 +76,26 @@ exp_phase <- function(N1, N2, N3, N4, v_prev, K, eps1, eps2, delta) {
 }
 ```
 
+``` r
+exp_phase(N4 = 10, N3 = 11, N2 = 14, N1 = 19, v_prev = 0, eps1 = 0.01, eps2 = 0.01, K = 100)
+```
+
+    ## $v
+    ## [1] 1
+    ## 
+    ## $exit
+    ## [1] FALSE
+
+``` r
+exp_phase(N4 = 40, N3 = 50, N2 = 58, N1 = 64, v_prev = 1, eps1 = 0.01, eps2 = 0.01, delta = 0.01, K = 100 )
+```
+
+    ## $v
+    ## [1] 1
+    ## 
+    ## $exit
+    ## [1] TRUE
+
 **exit stagflation**
 
 $$
@@ -196,7 +216,7 @@ plot(A, type = "l")
 plot(w, type = "l")
 ```
 
-![](project_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
+![](project_files/figure-gfm/unnamed-chunk-12-1.png)<!-- -->
 
 ``` r
 par(mfrow = c(1,1))

@@ -96,6 +96,15 @@ exp_phase <- function(N1, N2, N3, N4, v_prev, K, eps1, eps2, delta) {
 
 ```
 
+
+```{r}
+exp_phase(N4 = 10, N3 = 11, N2 = 14, N1 = 19, v_prev = 0, eps1 = 0.01, eps2 = 0.01, K = 100)
+```
+
+```{r}
+exp_phase(N4 = 40, N3 = 50, N2 = 58, N1 = 64, v_prev = 1, eps1 = 0.01, eps2 = 0.01, delta = 0.01, K = 100 )
+```
+
 **exit stagflation**
 
 $$
@@ -117,6 +126,12 @@ stag_phase <- function(N1, N2, N3, v_prev, K, eps1, delta) {
   list(v = v_new, exit = exit_flag)
 }
 ```
+
+```{r}
+
+```
+
+
 
 **exit crisis**
 
