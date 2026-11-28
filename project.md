@@ -162,6 +162,26 @@ crisis_phase <- function(N1, N2, N3, N4, v_prev, K, eps1, eps2, delta, zeta, N_e
 ```
 
 ``` r
+crisis_phase(N4 = 80, N3 = 76, N2 = 68, N1 = 58, v_prev = 0, K = 100, eps1 = 0.01, eps2 = 0.01, delta = 0.1, zeta = 0.2, N_entry = 80)
+```
+
+    ## $v
+    ## [1] 0
+    ## 
+    ## $exit
+    ## [1] FALSE
+
+``` r
+crisis_phase(N4 = 70, N3 = 62, N2 = 57, N1 = 54, v_prev = 1, K = 100, eps1 = 0.01, eps2 = 0.01, delta = 0.1, zeta = 0.2, N_entry = 80) # N is already below (1-zeta)N_entry so v_prev = 1
+```
+
+    ## $v
+    ## [1] 1
+    ## 
+    ## $exit
+    ## [1] TRUE
+
+``` r
 N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
@@ -236,7 +256,7 @@ plot(A, type = "l")
 plot(w, type = "l")
 ```
 
-![](project_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
+![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
 par(mfrow = c(1,1))
