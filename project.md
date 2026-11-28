@@ -87,7 +87,7 @@ exp_phase(N4 = 10, N3 = 11, N2 = 14, N1 = 19, v_prev = 0, eps1 = 0.01, eps2 = 0.
     ## [1] FALSE
 
 ``` r
-exp_phase(N4 = 40, N3 = 50, N2 = 58, N1 = 64, v_prev = 1, eps1 = 0.01, eps2 = 0.01, delta = 0.01, K = 100 )
+exp_phase(N4 = 40, N3 = 50, N2 = 58, N1 = 64, v_prev = 1, eps1 = 0.01, eps2 = 0.01, delta = 0.1, K = 100 )
 ```
 
     ## $v
@@ -117,6 +117,26 @@ stag_phase <- function(N1, N2, N3, v_prev, K, eps1, delta) {
   list(v = v_new, exit = exit_flag)
 }
 ```
+
+``` r
+stag_phase(N3 = 95, N2 = 95.3, N1 = 95.2, v_prev = 0, K = 100, eps1 = 0.01, delta = 0.1) 
+```
+
+    ## $v
+    ## [1] 1
+    ## 
+    ## $exit
+    ## [1] FALSE
+
+``` r
+stag_phase(N3 = 97, N2 = 95, N1 = 93, v_prev = 1, K = 100, eps1 = 0.01, delta = 0.1)
+```
+
+    ## $v
+    ## [1] 1
+    ## 
+    ## $exit
+    ## [1] TRUE
 
 **exit crisis**
 
@@ -216,7 +236,7 @@ plot(A, type = "l")
 plot(w, type = "l")
 ```
 
-![](project_files/figure-gfm/unnamed-chunk-12-1.png)<!-- -->
+![](project_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
 
 ``` r
 par(mfrow = c(1,1))
