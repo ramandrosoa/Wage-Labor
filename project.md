@@ -69,42 +69,36 @@ exp_phase <- function(N1, N2, N3, N4, v_prev, K, eps1, eps2, delta) {
   d2_a <- N1 - 2*N2 + N3
   d2_b <- N2 - 2*N3 + N4
   
-  v_new <- max(v_prev, as.numeric(d2_a > eps2*K && d2_b > eps2*K))
+  v_new <- max(v_prev, as.numeric(d2_a > eps2*K && d2_b > eps2*K)) # convexity has been observed
   exit_flag <- (v_new == 1) && (d2_a < -eps2*K && d2_b < -eps2*K) && (N1-N2 > eps1*K) && (N1 < (1-delta)*K) 
   
   list(v = v_new, exit = exit_flag)
 }
 ```
 
-``` r
-exit_stag <- function(N, v, cnt, phi, eps1, eps2) {
-  
+**exit stagflation**
 
-  n_min <- 20
-  S1 <- 0
-  c1 <- 0
-  n1 <- match(1, phi)
-  d1 <- diff(N)
-  for (t in n:T_len) {
-    
-    p <- phi[t-1]
-    cnt[t] <- cnt[t-1]+1
-    
-    first_der1 <- c(NA, d1)
-    first_der2 <- c(NA, NA, d1[-length(1)])
-    if (abs(first_der1) < -eps1*K && abs(first_der2) < -eps1*K && N[t] >= (1-delta)*K) {
-      c1 <- 1
-    }
-    v[t] <- max(v[t-1], c1)
-    
-    if (v[t]==1 && first_der1 < -eps1*K && first_der2 < -eps1*K && N[t] >= (1-delta)*K ) {
-      S1 <- 1
-    }
-    
-    exit(S1, n_min, cnt, v, phi, n1)
-  }
+$$
+v(t) = \max \Big(v(t-1) , \mathbb{1}\big[|\Delta N(t-1)| < \epsilon_1 \cdot K \ \text{and} \ |\Delta N(t)| < \epsilon_1 \cdot K \ \ \text{and} \ N(t) \geq (1-\delta)K\big] \Big)
+$$
+
+$$
+v(t) = 1 \ , \ \Delta N(t-1) < -\epsilon_1 \cdot K \ , \ \Delta N(t) < -\epsilon_1 \cdot K \ , \ N(t) \geq (1-\delta)K
+$$
+
+``` r
+stag_phase <- function(N1, N2, N3, v_prev, K, eps1, delta) {
+  d1_a <- N1 - N2
+  d1_b <- N2 - N3
+  
+  v_new <- max(v_prev, abs(d1_a) < eps1*K && abs(d1_b) < eps1*K && N1 >= (1-delta)*K) # plateau has been observed
+  exit_flag <- (v_new == 1) && (d1_a < -eps1*K) && (d1_b < -eps1*K) && N1 >= (1-delta)*K
+  
+  list(v = v_new, exit = exit_flag)
 }
 ```
+
+**exit crisis**
 
 ``` r
 exit_crisis <- function(N, v, cnt, phi, eps1, eps2) {
