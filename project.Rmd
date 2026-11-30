@@ -187,8 +187,8 @@ Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology paramet
 ```{r}
 for (t in (t0+1):T_len) {
   
-  N_lag <- N_test[t-nu] # labor supply input
-  N_prev <- N_test[t-1] # for population update
+  N_lag <- N[t-nu] # labor supply input
+  N_prev <- N[t-1] # for population update
   C_prev <- C[t-1]
   A_prev <- A[t-1]
   theta_t <- theta[t]
@@ -219,9 +219,6 @@ for (t in (t0+1):T_len) {
   if (A[t]>W) {
     C[t] <- C_prev + t_rho*rho - dep_t*C_prev + eps
   }
-  
-  #N[t] <- N_prev + rn*(N_prev/K) - dn*N_prev
-  
 }
 
 ```
