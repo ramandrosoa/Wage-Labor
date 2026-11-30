@@ -193,6 +193,9 @@ for (t in (t0+1):T_len) {
   A_prev <- A[t-1]
   theta_t <- theta[t]
   Z_t <- Z[t]
+  loss <- max(1 - C[t] / C[t - om], 0)              # recent capital loss
+  d <- min(dbase + kappa * loss, 0.9)            # mortality, capped
+  N[t] <- max(N_prev + rn * N_prev * (1 - N_prev / K) - d * N_prev, 1)
   
   w_sol[t] <- uniroot(solver, lower = w_min , upper = 1000, 
                       w0 = w0, k = k, psi_max = psi_max, N_lag = N_lag,
