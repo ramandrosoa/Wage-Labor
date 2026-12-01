@@ -46,7 +46,9 @@ d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
-
+om <- 10 # lag between the capital destruction and the death it causes.
+dbase <- 0.1
+kappa <- 0.1
 
 N_test <- seq(40, by = 2, length.out = T_len)  
 #C_test <- seq(30, by = 3, length.out = T_len)   
@@ -184,6 +186,15 @@ Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology paramet
 ```
 
 
+$$
+d_{N, \phi(t)} = \kappa_{\phi(t)} \big[1 - \frac{C(t-\omega)}{C_{ref}(t)} \big]_+
+$$
+
+$$
+C_{ref}(t) = max_{c(t) - window} C(s)
+$$
+
+
 ```{r}
 for (t in (t0+1):T_len) {
   
@@ -193,10 +204,7 @@ for (t in (t0+1):T_len) {
   A_prev <- A[t-1]
   theta_t <- theta[t]
   Z_t <- Z[t]
-  loss <- max(1 - C[t] / C[t - om], 0)              # recent capital loss
-  d <- min(dbase + kappa * loss, 0.9)            # mortality, capped
-  N[t] <- max(N_prev + rn * N_prev * (1 - N_prev / K) - d * N_prev, 1)
-  
+
   w_sol[t] <- uniroot(solver, lower = w_min , upper = 1000, 
                       w0 = w0, k = k, psi_max = psi_max, N_lag = N_lag,
                       nu = nu, alpha = alpha, theta = theta_t, Z = Z_t, C_prev = C_prev)$root
@@ -222,6 +230,13 @@ for (t in (t0+1):T_len) {
   if (A[t]>W) {
     C[t] <- C_prev + t_rho*rho - dep_t*C_prev + eps
   }
+  
+  #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
+  C_ref <- max(C[t0:t]) # running peak
+  loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
+  d <- min(dbase + kappa*loss, 0.9)
+  N <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
+  
 }
 
 ```
