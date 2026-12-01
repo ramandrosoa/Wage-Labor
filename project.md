@@ -14,11 +14,11 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 200
+W <- 2000
 gamma <- 0.2
 tau <- 5
 lambda <- 0.05
-mu <- 0.1
+mu <- 0.9
 dep <- 0.3 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
@@ -28,6 +28,12 @@ d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
+om <- 10 # lag between the capital destruction and the death it causes.
+dbase <- 0.1
+kappa <- 0.1
+xi_C <- 0.5
+xi_A <- 0.3
+s <- 0.2
 
 
 N_test <- seq(40, by = 2, length.out = T_len)  
@@ -186,7 +192,7 @@ N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
 N[1:t0] <- 40
-C[t0] <- 30
+C[1:t0] <- 30
 A[t0] <- 100
 R1[1:t0] <- 0
 
@@ -195,16 +201,24 @@ theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
 Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 ```
 
+$$
+d_{N, \phi(t)} = \kappa_{\phi(t)} \big[1 - \frac{C(t-\omega)}{C_{ref}(t)} \big]_+
+$$
+
+$$
+C_{ref}(t) = max_{c(t) - window} C(s)
+$$
+
 ``` r
 for (t in (t0+1):T_len) {
   
-  N_lag <- N_test[t-nu] # labor supply input
-  N_prev <- N_test[t-1] # for population update
+  N_lag <- N[t-nu] # labor supply input
+  N_prev <- N[t-1] # for population update
   C_prev <- C[t-1]
   A_prev <- A[t-1]
   theta_t <- theta[t]
   Z_t <- Z[t]
-  
+
   w_sol[t] <- uniroot(solver, lower = w_min , upper = 1000, 
                       w0 = w0, k = k, psi_max = psi_max, N_lag = N_lag,
                       nu = nu, alpha = alpha, theta = theta_t, Z = Z_t, C_prev = C_prev)$root
@@ -214,46 +228,45 @@ for (t in (t0+1):T_len) {
   Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
   R1[t] <- max(Ls-Ld, 0)
   
-  Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) # output
-  rho <- Y-w[t]*Ld # surplus
+  Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
+  rho <- Y-w[t]*Ld 
+
+  excess <- max(A_prev-W, 0) / W
+  sp <- mu*(rho/w[t])
+  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.8)*C_prev
+  A[t] <-  max(0, A_prev + sp - min(xi_A*excess, 0.8)*sp + lambda*(R1[t-tau]) - gamma*W)
   
-  period <- 25
-  dep_t <- dep*1.05^(t/period)
-  t_rho <- 0.2*0.6^(t/period)
-  
-  C[t] <- C_prev +.2*rho - dep*C_prev + eps
-  if (C[t]>10*C[t0]) {
-    C[t] <- C_prev + eps
-  }
-  
-  A[t] <-  max(0, A_prev + mu*(rho/w[t]) + lambda*(R1[t-tau]) - gamma*W)
-  if (A[t]>W) {
-    C[t] <- C_prev + t_rho*rho - dep_t*C_prev + eps
-  }
-  
-  #N[t] <- N_prev + rn*(N_prev/K) - dn*N_prev
+  #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
+  C_ref <- max(C[t0:t]) # running peak
+  loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
+  d <- min(dbase + kappa*loss, 0.9)
+  N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
 ```
 
 ``` r
-summary(C) ; summary(w) ; summary(A)
+summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   2.256  48.133 141.986 163.059 293.536 294.723      20
+    ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
+    ##       1.7   12908.2  338141.7  475613.8  814647.9 1596998.2
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   6.884  13.992  14.721  15.617  19.110  20.393      21
+    ##   7.247  17.905  37.345  35.039  52.450  56.554      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##    0.00    0.00    0.00   25.89   17.91  212.93      20
+    ##       0   36767  673420 1064104 1836801 3818496      20
+
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##      40   42949   63108   48724   64188   64677
 
 ``` r
-par(mfrow = c(1,3))
-plot(C, type = "l")
-plot(A, type = "l")
-plot(w, type = "l")
+par(mfrow = c(1,4))
+plot(C[100:200], type = "s")
+plot(A[100:200], type = "s")
+plot(w[100:200], type = "s")
+plot(N[100:200], type = "s")
 ```
 
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
