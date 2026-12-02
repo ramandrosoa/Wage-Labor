@@ -14,7 +14,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 150000
+W <- 5000
 gamma <- 0.2
 tau <- 5
 lambda <- 0.05
@@ -37,7 +37,7 @@ s <- 0.2
 H <- 80 # length of a cycle
 
 
-N_test <- seq(40, by = 2, length.out = T_len)  
+#N_test <- seq(40, by = 2, length.out = T_len)  
 #C_test <- seq(30, by = 3, length.out = T_len)   
 
 phi <- cnt <- v <- rep(NA, T_len)
@@ -198,8 +198,11 @@ A[t0] <- 100
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
-theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
-Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
+#theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
+#Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
+
+theta <- rep(1, T_len)
+Z <- rep(6.7, T_len)
 ```
 
 $$
@@ -250,17 +253,17 @@ for (t in (t0+1):T_len) {
 summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##       30     2682   194420  5677755  4829068 45178936
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##    30.0   686.7 19931.8 28423.1 55918.1 81983.1
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##    8.84   73.43  114.71  135.30  189.44  343.97      21
+    ##   9.421  10.129  10.691  10.955  11.289  14.481      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0       0   25569       0  868120      20
+    ##       0       0       0    1686    2487   10829      20
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##     1.29    64.27   579.83  7068.85  7294.10 54530.25
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##      40    1243    9530   16626   28256   58250
 
 ``` r
 par(mfrow = c(1,4))

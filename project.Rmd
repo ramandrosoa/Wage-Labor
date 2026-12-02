@@ -32,7 +32,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 500
+W <- 5000
 gamma <- 0.2
 tau <- 5
 lambda <- 0.05
