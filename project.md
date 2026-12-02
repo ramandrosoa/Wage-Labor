@@ -14,12 +14,12 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 2000
+W <- 150000
 gamma <- 0.2
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
-dep <- 0.3 # capital depreciation
+dep <- 0.03 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
@@ -30,10 +30,11 @@ eps1 <- 0.01
 eps2 <- 0.01
 om <- 10 # lag between the capital destruction and the death it causes.
 dbase <- 0.1
-kappa <- 0.1
-xi_C <- 0.5
-xi_A <- 0.3
+kappa <- 0.5
+xi_C <- 0.1
+xi_A <- 0.1
 s <- 0.2
+H <- 80 # length of a cycle
 
 
 N_test <- seq(40, by = 2, length.out = T_len)  
@@ -233,11 +234,11 @@ for (t in (t0+1):T_len) {
 
   excess <- max(A_prev-W, 0) / W
   sp <- mu*(rho/w[t])
-  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.5)*C_prev
-  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W - min(xi_A*excess, 0.5)*A_prev)
+  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.05)*C_prev
+  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W - min(xi_A*excess, 0.05)*A_prev)
   
   #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
-  C_ref <- max(C[t0:t]) # running peak
+  C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   d <- min(dbase + kappa*loss, 0.9)
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
@@ -249,24 +250,24 @@ for (t in (t0+1):T_len) {
 summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
-    ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
-    ##       1.7   30451.9  533563.4  749199.0 1277922.8 2509874.4
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    ##       30     2682   194420  5677755  4829068 45178936
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   7.247  20.474  42.754  39.859  60.048  64.764      21
+    ##    8.84   73.43  114.71  135.30  189.44  343.97      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0   42913   96396  103198  158104  280296      20
+    ##       0       0       0   25569       0  868120      20
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      40   44498   63170   48979   64190   64670
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    ##     1.29    64.27   579.83  7068.85  7294.10 54530.25
 
 ``` r
 par(mfrow = c(1,4))
-plot(C[100:200], type = "s")
-plot(A[100:200], type = "s")
-plot(w[100:200], type = "s")
-plot(N[100:200], type = "s")
+plot(C, type = "s")
+plot(A, type = "s")
+plot(w, type = "s")
+plot(N, type = "s")
 ```
 
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->

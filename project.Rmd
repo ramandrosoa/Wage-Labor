@@ -37,7 +37,7 @@ gamma <- 0.2
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
-dep <- 0.3 # capital depreciation
+dep <- 0.03 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
@@ -48,9 +48,9 @@ eps1 <- 0.01
 eps2 <- 0.01
 om <- 10 # lag between the capital destruction and the death it causes.
 dbase <- 0.1
-kappa <- 0.1
-xi_C <- 0.5
-xi_A <- 0.3
+kappa <- 0.5
+xi_C <- 0.1
+xi_A <- 0.1
 s <- 0.2
 H <- 80 # length of a cycle
 
@@ -224,8 +224,8 @@ for (t in (t0+1):T_len) {
 
   excess <- max(A_prev-W, 0) / W
   sp <- mu*(rho/w[t])
-  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.5)*C_prev
-  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W - min(xi_A*excess, 0.5)*A_prev)
+  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.05)*C_prev
+  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W - min(xi_A*excess, 0.05)*A_prev)
   
   #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
@@ -245,10 +245,10 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 
 ```{r}
 par(mfrow = c(1,4))
-plot(C[100:200], type = "s")
-plot(A[100:200], type = "s")
-plot(w[100:200], type = "s")
-plot(N[100:200], type = "s")
+plot(C, type = "s")
+plot(A, type = "s")
+plot(w, type = "s")
+plot(N, type = "s")
 par(mfrow = c(1,1))
 ```
 
