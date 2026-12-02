@@ -266,15 +266,15 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
     ##      40    1243    9530   16626   28256   58250
 
 ``` r
-par(mfrow = c(1,4))
-plot(C, type = "s")
-plot(A, type = "s")
-plot(w, type = "s")
-plot(N, type = "s")
+plot(C, type = "s", col = "#378ADD", lwd = 2,
+     ylim = range(c(C, A, N), na.rm = TRUE, finite = TRUE), 
+     ylab = "Values", xlab = "Years")
+
+lines(A, type = "s", col = "red", lwd = 2)
+lines(N, type = "s", col = "#D97706", lwd = 2)
+
+legend("topleft", legend = c("Capital", "Aspirants", "Population"), 
+       col = c("#378ADD", "red", "#D97706"), lty = 1, lwd = 2)
 ```
 
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
-
-``` r
-par(mfrow = c(1,1))
-```
