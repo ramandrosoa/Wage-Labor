@@ -233,8 +233,8 @@ for (t in (t0+1):T_len) {
 
   excess <- max(A_prev-W, 0) / W
   sp <- mu*(rho/w[t])
-  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.8)*C_prev
-  A[t] <-  max(0, A_prev + sp - min(xi_A*excess, 0.8)*sp + lambda*(R1[t-tau]) - gamma*W)
+  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.5)*C_prev
+  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W - min(xi_A*excess, 0.5)*A_prev)
   
   #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
   C_ref <- max(C[t0:t]) # running peak
@@ -250,16 +250,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
-    ##       1.7   12908.2  338141.7  475613.8  814647.9 1596998.2
+    ##       1.7   30451.9  533563.4  749199.0 1277922.8 2509874.4
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   7.247  17.905  37.345  35.039  52.450  56.554      21
+    ##   7.247  20.474  42.754  39.859  60.048  64.764      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0   36767  673420 1064104 1836801 3818496      20
+    ##       0   42913   96396  103198  158104  280296      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      40   42949   63108   48724   64188   64677
+    ##      40   44498   63170   48979   64190   64670
 
 ``` r
 par(mfrow = c(1,4))

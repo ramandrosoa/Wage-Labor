@@ -223,8 +223,8 @@ for (t in (t0+1):T_len) {
 
   excess <- max(A_prev-W, 0) / W
   sp <- mu*(rho/w[t])
-  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.8)*C_prev
-  A[t] <-  max(0, A_prev + sp - min(xi_A*excess, 0.8)*sp + lambda*(R1[t-tau]) - gamma*W)
+  C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.5)*C_prev
+  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W - min(xi_A*excess, 0.5)*A_prev)
   
   #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
   C_ref <- max(C[t0:t]) # running peak
