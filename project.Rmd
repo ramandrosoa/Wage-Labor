@@ -32,7 +32,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 150000
+W <- 500
 gamma <- 0.2
 tau <- 5
 lambda <- 0.05
@@ -55,7 +55,7 @@ s <- 0.2
 H <- 80 # length of a cycle
 
 
-N_test <- seq(40, by = 2, length.out = T_len)  
+#N_test <- seq(40, by = 2, length.out = T_len)  
 #C_test <- seq(30, by = 3, length.out = T_len)   
 
 phi <- cnt <- v <- rep(NA, T_len)
@@ -185,9 +185,11 @@ A[t0] <- 100
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
-theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
-Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
+#theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
+#Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
+theta <- rep(1, T_len)
+Z <- rep(6.7, T_len)
 ```
 
 
