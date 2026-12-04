@@ -28,13 +28,13 @@ d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
-om <- 10 # lag between the capital destruction and the death it causes.
+om <- 15 # lag between the capital destruction and the death it causes.
 dbase <- 0.1
 kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
 s <- 0.2
-H <- 80 # length of a cycle
+H <- 50 # length of a cycle
 
 
 #N_test <- seq(40, by = 2, length.out = T_len)  
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      30    5907  101496   71223  108627  159051
+    ##      30    4643  100653   69190  105652  163589
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   7.466  10.093  10.995  10.484  11.272  11.764      21
+    ##   7.673  10.082  10.973  10.486  11.196  11.899      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0   11634    6986   12422   14487      20
+    ##       0       0   11528    6624   12619   14361      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      40   36212   52057   44869   60477   66112
+    ##      40   28620   51259   43439   62176   66600
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,

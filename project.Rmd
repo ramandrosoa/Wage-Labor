@@ -46,13 +46,13 @@ d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
-om <- 10 # lag between the capital destruction and the death it causes.
+om <- 15 # lag between the capital destruction and the death it causes.
 dbase <- 0.1
 kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
 s <- 0.2
-H <- 80 # length of a cycle
+H <- 50 # length of a cycle
 
 
 #N_test <- seq(40, by = 2, length.out = T_len)  
