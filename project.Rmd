@@ -32,7 +32,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 5000
+W <- 10000
 gamma <- 0.2
 tau <- 5
 lambda <- 0.05
@@ -48,7 +48,7 @@ eps1 <- 0.01
 eps2 <- 0.01
 om <- 10 # lag between the capital destruction and the death it causes.
 dbase <- 0.1
-kappa <- 0.5
+kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
 s <- 0.2

@@ -14,7 +14,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 5000
+W <- 10000
 gamma <- 0.2
 tau <- 5
 lambda <- 0.05
@@ -30,7 +30,7 @@ eps1 <- 0.01
 eps2 <- 0.01
 om <- 10 # lag between the capital destruction and the death it causes.
 dbase <- 0.1
-kappa <- 0.5
+kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
 s <- 0.2
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    30.0   686.7 19931.8 28423.1 55918.1 81983.1
+    ##      30    5907  101496   71223  108627  159051
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.421  10.129  10.691  10.955  11.289  14.481      21
+    ##   7.466  10.093  10.995  10.484  11.272  11.764      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0       0    1686    2487   10829      20
+    ##       0       0   11634    6986   12422   14487      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      40    1243    9530   16626   28256   58250
+    ##      40   36212   52057   44869   60477   66112
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
