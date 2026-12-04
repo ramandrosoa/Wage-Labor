@@ -192,8 +192,8 @@ crisis_phase(N4 = 70, N3 = 62, N2 = 57, N1 = 54, v_prev = 1, K = 100, eps1 = 0.0
 N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
-N[1:t0] <- 40
-C[1:t0] <- 30
+N[1:t0] <- 1000
+C[1:t0] <- 50000
 A[t0] <- 100
 R1[1:t0] <- 0
 
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      30    8345   89860   60680   91535  118405
+    ##   13452   50568   90084   76727   91676  118447
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   8.156  10.223  10.781  10.424  10.938  11.239      21
+    ##   9.798  10.752  10.805  11.130  11.031  17.493      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0    3013    5527   11468   12593      20
+    ##       0       0   11082    7105   11620   12630      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      40   27086   56411   45212   63930   66535
+    ##    1000   53484   61373   52743   65382   66640
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
