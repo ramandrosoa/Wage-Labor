@@ -37,7 +37,7 @@ gamma <- 0.2
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
-dep <- 0.03 # capital depreciation
+dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
@@ -51,7 +51,7 @@ dbase <- 0.1
 kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
-s <- 0.2
+s <- 0.4 # surplus incorporated into the capital
 H <- 50 # length of a cycle
 
 

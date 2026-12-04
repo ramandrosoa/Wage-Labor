@@ -19,7 +19,7 @@ gamma <- 0.2
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
-dep <- 0.03 # capital depreciation
+dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
@@ -33,7 +33,7 @@ dbase <- 0.1
 kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
-s <- 0.2
+s <- 0.4 # surplus incorporated into the capital
 H <- 50 # length of a cycle
 
 
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      30    4643  100653   69190  105652  163589
+    ##      30    8345   89860   60680   91535  118405
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   7.673  10.082  10.973  10.486  11.196  11.899      21
+    ##   8.156  10.223  10.781  10.424  10.938  11.239      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0   11528    6624   12619   14361      20
+    ##       0       0    3013    5527   11468   12593      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##      40   28620   51259   43439   62176   66600
+    ##      40   27086   56411   45212   63930   66535
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
