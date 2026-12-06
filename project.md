@@ -14,8 +14,8 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 10000
-gamma <- 0.2
+W <- 7500
+gamma <- 0.25
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
@@ -23,7 +23,7 @@ dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
-K <- 100000
+K <- 10000
 d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
@@ -192,8 +192,8 @@ crisis_phase(N4 = 70, N3 = 62, N2 = 57, N1 = 54, v_prev = 1, K = 100, eps1 = 0.0
 N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
-N[1:t0] <- 1000
-C[1:t0] <- 50000
+N[1:t0] <- 100
+C[1:t0] <- 14000
 A[t0] <- 100
 R1[1:t0] <- 0
 
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   13452   50568   90084   76727   91676  118447
+    ##    2353    8095   13610   11308   14839   15174
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.798  10.752  10.805  11.130  11.031  17.493      21
+    ##   10.32   11.17   11.39   11.70   11.45   22.26      21
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0   11082    7105   11620   12630      20
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
+    ##   0.0000   0.0000   0.0000   0.2632   0.0000 100.0000       20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    1000   53484   61373   52743   65382   66640
+    ##     100    5455    6368    5342    6621    6659
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,

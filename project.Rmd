@@ -32,8 +32,8 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 10000
-gamma <- 0.2
+W <- 7500
+gamma <- 0.25
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
@@ -41,7 +41,7 @@ dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
-K <- 100000
+K <- 10000
 d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
@@ -179,8 +179,8 @@ crisis_phase(N4 = 70, N3 = 62, N2 = 57, N1 = 54, v_prev = 1, K = 100, eps1 = 0.0
 N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
-N[1:t0] <- 1000
-C[1:t0] <- 50000
+N[1:t0] <- 100
+C[1:t0] <- 14000
 A[t0] <- 100
 R1[1:t0] <- 0
 
