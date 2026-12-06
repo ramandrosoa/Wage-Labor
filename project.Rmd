@@ -21,7 +21,7 @@ library(brms)
 
 ```{r}
 set.seed(1)
-T_len <- 400; K <- 100
+T_len <- 600
 
 a1 <- 0.4      
 a2 <- 0.6      
@@ -32,7 +32,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 1000
+#W <- 1000
 gamma <- 0.25
 tau <- 5
 lambda <- 0.05
@@ -187,6 +187,7 @@ R1[1:t0] <- 0
 #theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
+W <- seq(1000, by = 20, length.out = T_len)
 kappa <- seq(0.75, by = 0.1, length.out = T_len)
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
@@ -241,7 +242,7 @@ for (t in (t0+1):T_len) {
 
 
 ```{r}
-summary(C) ; summary(w) ; summary(A) ; summary(N)
+summary(C) ; summary(A) ; summary(N)
 ```
 
 ```{r}

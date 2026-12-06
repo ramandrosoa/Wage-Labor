@@ -3,7 +3,7 @@ Simulations
 
 ``` r
 set.seed(1)
-T_len <- 400; K <- 100
+T_len <- 600
 
 a1 <- 0.4      
 a2 <- 0.6      
@@ -14,7 +14,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 1000
+#W <- 1000
 gamma <- 0.25
 tau <- 5
 lambda <- 0.05
@@ -200,6 +200,7 @@ R1[1:t0] <- 0
 #theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
+W <- seq(1000, by = 20, length.out = T_len)
 kappa <- seq(0.75, by = 0.1, length.out = T_len)
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
@@ -250,20 +251,17 @@ for (t in (t0+1):T_len) {
 ```
 
 ``` r
-summary(C) ; summary(w) ; summary(A) ; summary(N)
+summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000    6388   10707    9220   11650   14174
+    ##    2000    9407   12170   10623   12692   14849
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.217  10.748  10.956  11.085  11.424  12.838      21
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   665.4   534.7  1062.7  1365.0      20
+    ##       0       0    2397    1802    3010    3336      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   820.6  4825.1  6350.3  5994.1  7923.8  9742.7
+    ##   820.6  5904.7  8246.2  7342.7  9389.6  9977.8
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
