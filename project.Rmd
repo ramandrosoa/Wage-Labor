@@ -42,12 +42,11 @@ eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
 K <- 10000
-d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
 om <- 15 # lag between the capital destruction and the death it causes.
-dbase <- 0.1
+dbase <- 0
 kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1

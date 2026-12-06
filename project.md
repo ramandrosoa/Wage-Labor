@@ -24,12 +24,11 @@ eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
 K <- 10000
-d_Nbase <- 0.1
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
 om <- 15 # lag between the capital destruction and the death it causes.
-dbase <- 0.1
+dbase <- 0
 kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
@@ -254,16 +253,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2353    8070    8117    7803    8465   14000
+    ##    2628    7255    7267    7566    7497   14000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.32   10.62   10.69   11.27   10.93   22.26      21
+    ##   9.598   9.949   9.978  10.634  10.217  22.259      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   877.7   588.4   898.3   969.2      20
+    ##     0.0   961.1  1038.5   819.8  1043.6  1185.0      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     100    5455    6170    5247    6582    6663
+    ##     100    8317    9800    8447    9984   10000
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
