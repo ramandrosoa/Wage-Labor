@@ -14,7 +14,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 750
+W <- 1000
 gamma <- 0.25
 tau <- 5
 lambda <- 0.05
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000    6388    7942    7300    8536   10654
+    ##    2000    6388   10707    9220   11650   14174
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.217  10.502  10.719  10.892  11.205  12.838      21
+    ##   9.217  10.748  10.956  11.085  11.424  12.838      21
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   716.9   543.7   904.5  1085.9      20
+    ##     0.0     0.0   665.4   534.7  1062.7  1365.0      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   820.6  4432.0  5812.2  5638.1  7268.6  9569.8
+    ##   820.6  4825.1  6350.3  5994.1  7923.8  9742.7
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
