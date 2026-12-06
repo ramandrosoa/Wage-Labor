@@ -29,7 +29,7 @@ eps1 <- 0.01
 eps2 <- 0.01
 om <- 15 # lag between the capital destruction and the death it causes.
 dbase <- 0
-kappa <- 0.15
+#kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
 s <- 0.4 # surplus incorporated into the capital
@@ -200,6 +200,7 @@ R1[1:t0] <- 0
 #theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
+kappa <- seq(0.4, by = 0.1, length.out = T_len)
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
@@ -253,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2628    7255    7267    7566    7497   14000
+    ##    2628    7197    7345    7349    7971   14000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.598   9.949   9.978  10.634  10.217  22.259      21
+    ##   9.666  10.004  10.161  10.929  10.780  22.259      21
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0   961.1  1038.5   819.8  1043.6  1185.0      20
+    ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max.      NA's 
+    ##    0.0000    0.1326  981.0090  696.7929 1036.4455 1098.1323        20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     100    8317    9800    8447    9984   10000
+    ##     100    5094    8696    7079    9599    9992
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,

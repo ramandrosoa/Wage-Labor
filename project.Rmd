@@ -47,7 +47,7 @@ eps1 <- 0.01
 eps2 <- 0.01
 om <- 15 # lag between the capital destruction and the death it causes.
 dbase <- 0
-kappa <- 0.15
+#kappa <- 0.15
 xi_C <- 0.1
 xi_A <- 0.1
 s <- 0.4 # surplus incorporated into the capital
@@ -187,6 +187,7 @@ R1[1:t0] <- 0
 #theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
+kappa <- seq(0.4, by = 0.1, length.out = T_len)
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
