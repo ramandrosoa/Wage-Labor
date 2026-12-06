@@ -32,7 +32,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 7500
+W <- 750
 gamma <- 0.25
 tau <- 5
 lambda <- 0.05
@@ -181,7 +181,7 @@ N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 # initial condition
 N[1:t0] <- 100
 C[1:t0] <- 14000
-A[t0] <- 100
+A[t0] <- 50
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop

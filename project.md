@@ -14,7 +14,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-W <- 7500
+W <- 750
 gamma <- 0.25
 tau <- 5
 lambda <- 0.05
@@ -194,7 +194,7 @@ N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 # initial condition
 N[1:t0] <- 100
 C[1:t0] <- 14000
-A[t0] <- 100
+A[t0] <- 50
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2353    8095   13610   11308   14839   15174
+    ##    2353    8070    8117    7803    8465   14000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.32   11.17   11.39   11.70   11.45   22.26      21
+    ##   10.32   10.62   10.69   11.27   10.93   22.26      21
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max.     NA's 
-    ##   0.0000   0.0000   0.0000   0.2632   0.0000 100.0000       20
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+    ##     0.0     0.0   877.7   588.4   898.3   969.2      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     100    5455    6368    5342    6621    6659
+    ##     100    5455    6170    5247    6582    6663
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
