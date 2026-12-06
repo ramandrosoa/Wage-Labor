@@ -191,8 +191,8 @@ crisis_phase(N4 = 70, N3 = 62, N2 = 57, N1 = 54, v_prev = 1, K = 100, eps1 = 0.0
 N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
-N[1:t0] <- 100
-C[1:t0] <- 14000
+N[1:t0] <- 5000
+C[1:t0] <- 2000
 A[t0] <- 50
 R1[1:t0] <- 0
 
@@ -200,7 +200,7 @@ R1[1:t0] <- 0
 #theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
-kappa <- seq(0.4, by = 0.1, length.out = T_len)
+kappa <- seq(0.75, by = 0.1, length.out = T_len)
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
@@ -254,16 +254,16 @@ summary(C) ; summary(w) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2628    7197    7345    7349    7971   14000
+    ##    2000    6388    7942    7300    8536   10654
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   9.666  10.004  10.161  10.929  10.780  22.259      21
+    ##   9.217  10.502  10.719  10.892  11.205  12.838      21
 
-    ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max.      NA's 
-    ##    0.0000    0.1326  981.0090  696.7929 1036.4455 1098.1323        20
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+    ##     0.0     0.0   716.9   543.7   904.5  1085.9      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     100    5094    8696    7079    9599    9992
+    ##   820.6  4432.0  5812.2  5638.1  7268.6  9569.8
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
