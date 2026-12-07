@@ -76,7 +76,7 @@ R1[1:t0] <- 0
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
 W <- seq(1000, by = 20, length.out = T_len)
-kappa <- seq(0.4, 2*pi , length.out = T_len)
+kappa <- seq(0.5, to = 2*pi , length.out = T_len)
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
