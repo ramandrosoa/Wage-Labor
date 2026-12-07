@@ -44,6 +44,25 @@ phi[1] <- 0;  cnt[1] <- 1;  v[1] <- 0 # phase indicator (expansion = 0), counter
 ```
 
 ``` r
+N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
+
+# initial condition
+N[1:t0] <- 5000
+C[1:t0] <- 2000
+A[t0] <- 50
+R1[1:t0] <- 0
+
+# exogenous path, should be filled before the loop
+#theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
+#Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
+
+W <- seq(1000, by = 20, length.out = T_len)
+kappa <- seq(0.5, by = 0.1, length.out = T_len)
+theta <- rep(1, T_len)
+Z <- rep(6.7, T_len)
+```
+
+``` r
 func_labor_supply <- function(w, w0, k, psi_max, N_lag) {
   share <- psi_max / ( 1 + exp(-k*(w - w0)) )
   share * N_lag
@@ -187,25 +206,6 @@ crisis_phase(N4 = 70, N3 = 62, N2 = 57, N1 = 54, v_prev = 1, K = 100, eps1 = 0.0
     ## $exit
     ## [1] TRUE
 
-``` r
-N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
-
-# initial condition
-N[1:t0] <- 5000
-C[1:t0] <- 2000
-A[t0] <- 50
-R1[1:t0] <- 0
-
-# exogenous path, should be filled before the loop
-#theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
-#Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
-
-W <- seq(1000, by = 20, length.out = T_len)
-kappa <- seq(0.75, by = 0.1, length.out = T_len)
-theta <- rep(1, T_len)
-Z <- rep(6.7, T_len)
-```
-
 $$
 d_{N, \phi(t)} = \kappa_{\phi(t)} \big[1 - \frac{C(t-\omega)}{C_{ref}(t)} \big]_+
 $$
@@ -255,13 +255,13 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000    9407   12170   10623   12692   14849
+    ##    2000   12056   12515   11496   12650   15569
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0    2397    1802    3010    3336      20
+    ##       0    2587    3258    2534    3386    3424      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   820.6  5904.7  8246.2  7342.7  9389.6  9977.8
+    ##    2964    8107    9608    8709    9938    9999
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,

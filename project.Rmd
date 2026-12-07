@@ -61,6 +61,27 @@ phi <- cnt <- v <- rep(NA, T_len)
 phi[1] <- 0;  cnt[1] <- 1;  v[1] <- 0 # phase indicator (expansion = 0), counter, latch
 ```
 
+
+```{r}
+N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
+
+# initial condition
+N[1:t0] <- 5000
+C[1:t0] <- 2000
+A[t0] <- 50
+R1[1:t0] <- 0
+
+# exogenous path, should be filled before the loop
+#theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
+#Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
+
+W <- seq(1000, by = 20, length.out = T_len)
+kappa <- seq(0.5, by = 0.1, length.out = T_len)
+theta <- rep(1, T_len)
+Z <- rep(6.7, T_len)
+```
+
+
 ```{r}
 func_labor_supply <- function(w, w0, k, psi_max, N_lag) {
   share <- psi_max / ( 1 + exp(-k*(w - w0)) )
@@ -171,26 +192,6 @@ crisis_phase(N4 = 80, N3 = 76, N2 = 68, N1 = 58, v_prev = 0, K = 100, eps1 = 0.0
 
 ```{r}
 crisis_phase(N4 = 70, N3 = 62, N2 = 57, N1 = 54, v_prev = 1, K = 100, eps1 = 0.01, eps2 = 0.01, delta = 0.1, zeta = 0.2, N_entry = 80) # N is already below (1-zeta)N_entry so v_prev = 1
-```
-
-
-```{r}
-N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
-
-# initial condition
-N[1:t0] <- 5000
-C[1:t0] <- 2000
-A[t0] <- 50
-R1[1:t0] <- 0
-
-# exogenous path, should be filled before the loop
-#theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
-#Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
-
-W <- seq(1000, by = 20, length.out = T_len)
-kappa <- seq(0.75, by = 0.1, length.out = T_len)
-theta <- rep(1, T_len)
-Z <- rep(6.7, T_len)
 ```
 
 
