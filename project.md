@@ -57,7 +57,7 @@ R1[1:t0] <- 0
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
 W <- seq(1000, by = 20, length.out = T_len)
-kappa <- seq(0.5, by = 0.1, length.out = T_len)
+kappa <- seq(0.4, 2*pi , length.out = T_len)
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
@@ -255,13 +255,13 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   12056   12515   11496   12650   15569
+    ##    2000   12170   12523   11619   12636   14692
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0    2587    3258    2534    3386    3424      20
+    ##       0    2908    3392    2700    3426    3574      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2964    8107    9608    8709    9938    9999
+    ##    4153    8734    9882    9047    9986   10000
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
