@@ -57,7 +57,7 @@ R1[1:t0] <- 0
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
 W <- seq(1000, by = 20, length.out = T_len)
-kappa <- seq(0.5, to = 2*pi , length.out = T_len)
+kappa <- 0.5
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
@@ -244,7 +244,8 @@ for (t in (t0+1):T_len) {
   #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
-  d <- min(dbase + kappa*loss, 0.9)
+  #d <- min(dbase + kappa*loss, 0.9)
+  d <- dbase + kappa*loss + kappa*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -255,13 +256,13 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   12056   12515   11496   12650   15569
+    ##    2000   11268   12177   11294   12888   15569
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0    2587    3258    2534    3386    3424      20
+    ##     0.0   982.7  2178.2  1777.9  2547.5  2952.3      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2964    8107    9608    8709    9938    9999
+    ##    2964    6538    7495    7085    7941    9938
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,

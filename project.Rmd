@@ -76,7 +76,7 @@ R1[1:t0] <- 0
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
 W <- seq(1000, by = 20, length.out = T_len)
-kappa <- seq(0.5, to = 2*pi , length.out = T_len)
+kappa <- 0.5
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
@@ -234,7 +234,8 @@ for (t in (t0+1):T_len) {
   #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
-  d <- min(dbase + kappa*loss, 0.9)
+  #d <- min(dbase + kappa*loss, 0.9)
+  d <- dbase + kappa*loss + kappa*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -254,7 +255,7 @@ plot(C, type = "s", col = "#378ADD", lwd = 2,
 lines(A, type = "s", col = "red", lwd = 2)
 lines(N, type = "s", col = "#D97706", lwd = 2)
 
-legend("topleft", legend = c("Capital", "Aspirants", "Population"), 
+legend("topleft", legend = c("C", "A", "N"), 
        col = c("#378ADD", "red", "#D97706"), lty = 1, lwd = 2)
 
 ```
