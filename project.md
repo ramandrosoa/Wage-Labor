@@ -286,15 +286,19 @@ legend("topleft",
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
-# unknown period 
-p <- spec.pgram(C, spans = c(3,3), plot = FALSE)
-best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
-period <- 1/best_freq
+period <- function(x){
+  p <- spec.pgram(x, spans = c(3,3), plot = FALSE)
+  best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
+  period <- 1/best_freq
+  print(period)
+}
 ```
 
 ``` r
-period
+period(C) ; period(N)
 ```
+
+    ## [1] 100
 
     ## [1] 100
 
