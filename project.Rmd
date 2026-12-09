@@ -265,3 +265,14 @@ legend("topleft",
 
 ```
 
+
+```{r}
+par(mfrow = c(2,2))
+spec.ar(N)
+acf(N)
+spec.ar(C)
+acf(C)
+par(mfrow = c(1,1))
+```
+
+

@@ -282,3 +282,17 @@ legend("topleft",
 ```
 
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
+
+``` r
+par(mfrow = c(2,2))
+spec.ar(N)
+acf(N)
+spec.ar(C)
+acf(C)
+```
+
+![](project_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
+
+``` r
+par(mfrow = c(1,1))
+```
