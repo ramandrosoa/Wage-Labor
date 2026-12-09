@@ -268,7 +268,11 @@ legend("topleft",
 ```
 
 ```{r}
-stats_cycle <- function(x){
+stats_cycle <- function(x, burn = 200){
+  
+  x <- x[(burn+1):length(x)] # drop the first 200 periods
+  x <- x[!is.na(x)]
+  
   p <- spec.pgram(x, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
   period <- 1/best_freq # number of observations per cycle
@@ -284,7 +288,7 @@ stats_cycle <- function(x){
 ```
 
 ```{r}
-stats_cycle(C) ; stats_cycle(na.omit(A)) ; stats_cycle(N)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N)
 ```
 
 

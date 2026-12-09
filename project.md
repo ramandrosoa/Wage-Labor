@@ -286,7 +286,11 @@ legend("topleft",
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
-stats_cycle <- function(x){
+stats_cycle <- function(x, burn = 200){
+  
+  x <- x[(burn+1):length(x)] # drop the first 200 periods
+  x <- x[!is.na(x)]
+  
   p <- spec.pgram(x, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
   period <- 1/best_freq # number of observations per cycle
@@ -302,14 +306,14 @@ stats_cycle <- function(x){
 ```
 
 ``` r
-stats_cycle(C) ; stats_cycle(na.omit(A)) ; stats_cycle(N)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N)
 ```
 
     ##    period amplitude 
-    ##   500.000  2257.874
+    ##   100.000  1756.866
 
     ##    period amplitude 
-    ##   96.0000  506.8334
+    ##  100.0000  711.6629
 
     ##    period amplitude 
-    ##    100.00   1571.87
+    ##   100.000  1949.286
