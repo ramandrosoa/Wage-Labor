@@ -55,8 +55,10 @@ R1[1:t0] <- 0
 #theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
 #Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
 
-W <- seq(1000, by = 20, length.out = T_len)
-kappa <- seq(0.4, by = 0.1, length.out = T_len )
+#W <- seq(1000, by = 20, length.out = T_len)
+#kappa <- seq(0.4, by = 0.1, length.out = T_len )
+W <- 1000
+kappa <- 0.4
 theta <- rep(1, T_len)
 Z <- rep(6.7, T_len)
 ```
@@ -244,7 +246,7 @@ for (t in (t0+1):T_len) {
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.05*excess
+  d <- dbase + kappa*loss + 0.5*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -255,13 +257,13 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   11287   12430   11862   13233   15318
+    ##    2000   10350   11226   11125   12418   14984
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0    1491    2185    2017    2779    3285      20
+    ##     0.0     0.0   310.7   489.3  1009.5  1393.4      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3874    5930    6690    6628    7457    8826
+    ##    3575    5401    6058    6496    8044    9108
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
@@ -284,6 +286,19 @@ legend("topleft",
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
+# unknown period 
+p <- spec.pgram(C, spans = c(3,3), plot = FALSE)
+best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
+period <- 1/best_freq
+```
+
+``` r
+period
+```
+
+    ## [1] 100
+
+``` r
 par(mfrow = c(2,2))
 spec.ar(N)
 acf(N)
@@ -291,7 +306,7 @@ spec.ar(C)
 acf(C)
 ```
 
-![](project_files/figure-gfm/unnamed-chunk-16-1.png)<!-- -->
+![](project_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
 
 ``` r
 par(mfrow = c(1,1))
