@@ -286,20 +286,30 @@ legend("topleft",
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
-period <- function(x){
+stats_cycle <- function(x){
   p <- spec.pgram(x, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
   period <- 1/best_freq # number of observations per cycle
-  print(period)
+
+  t <- seq_along(x)
+  fit <- lm(x ~ sin(2*pi*t/period) + cos(2*pi*t/period)) # harmonic regression model
+  b1 <- unname(coef(fit)[2])
+  b2 <- unname(coef(fit)[3])
+  amplitude <- sqrt(b1^2+b2^2)
+  
+  return(c(period = period, amplitude = amplitude))
 }
 ```
 
 ``` r
-period(C) ; period(N) ; period(na.omit(A))
+stats_cycle(C) ; stats_cycle(na.omit(A)) ; stats_cycle(N)
 ```
 
-    ## [1] 500
+    ##    period amplitude 
+    ##   500.000  2257.874
 
-    ## [1] 100
+    ##    period amplitude 
+    ##   96.0000  506.8334
 
-    ## [1] 96
+    ##    period amplitude 
+    ##    100.00   1571.87
