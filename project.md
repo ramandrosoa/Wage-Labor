@@ -3,7 +3,7 @@ Simulations
 
 ``` r
 set.seed(1)
-T_len <- 1000
+T_len <- 500
 
 a1 <- 0.4      
 a2 <- 0.6      
@@ -257,13 +257,13 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   10350   11226   11125   12418   14984
+    ##    2000   10261   11058   10599   12339   14966
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   310.7   489.3  1009.5  1393.4      20
+    ##     0.0     0.0   367.7   487.4   970.8  1386.0      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3575    5401    6058    6496    8044    9108
+    ##    3675    5350    6318    6500    8008    9091
 
 ``` r
 plot(C, type = "s", col = "#378ADD", lwd = 2,
@@ -287,31 +287,19 @@ legend("topleft",
 
 ``` r
 period <- function(x){
-  p <- spec.pgram(x, spans = c(3,3), plot = FALSE)
+  p <- spec.pgram(x, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
-  period <- 1/best_freq
+  period <- 1/best_freq # number of observations per cycle
   print(period)
 }
 ```
 
 ``` r
-period(C) ; period(N)
+period(C) ; period(N) ; period(na.omit(A))
 ```
+
+    ## [1] 500
 
     ## [1] 100
 
-    ## [1] 100
-
-``` r
-par(mfrow = c(2,2))
-spec.ar(N)
-acf(N)
-spec.ar(C)
-acf(C)
-```
-
-![](project_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
-
-``` r
-par(mfrow = c(1,1))
-```
+    ## [1] 96

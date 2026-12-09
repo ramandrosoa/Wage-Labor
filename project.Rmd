@@ -21,7 +21,7 @@ library(brms)
 
 ```{r}
 set.seed(1)
-T_len <- 1000
+T_len <- 500
 
 a1 <- 0.4      
 a2 <- 0.6      
@@ -269,25 +269,17 @@ legend("topleft",
 
 ```{r}
 period <- function(x){
-  p <- spec.pgram(x, spans = c(3,3), plot = FALSE)
+  p <- spec.pgram(x, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
-  period <- 1/best_freq
+  period <- 1/best_freq # number of observations per cycle
   print(period)
 }
 ```
 
 ```{r}
-period(C) ; period(N)
+period(C) ; period(N) ; period(na.omit(A))
 ```
 
 
-```{r}
-par(mfrow = c(2,2))
-spec.ar(N)
-acf(N)
-spec.ar(C)
-acf(C)
-par(mfrow = c(1,1))
-```
 
 
