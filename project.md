@@ -290,13 +290,14 @@ stats_cycle <- function(x, burn = 200){
   
   x <- x[(burn+1):length(x)] # drop the first 200 periods
   x <- x[!is.na(x)]
-  
-  p <- spec.pgram(x, plot = FALSE)
+  t <- seq_along(x) 
+  xd <- residuals(lm(x~t)) # detrending
+
+  p <- spec.pgram(xd, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
   period <- 1/best_freq # number of observations per cycle
 
-  t <- seq_along(x)
-  fit <- lm(x ~ sin(2*pi*t/period) + cos(2*pi*t/period)) # harmonic regression model
+  fit <- lm(xd ~ sin(2*pi*t/period) + cos(2*pi*t/period)) # harmonic regression model
   b1 <- unname(coef(fit)[2])
   b2 <- unname(coef(fit)[3])
   amplitude <- sqrt(b1^2+b2^2)
@@ -310,10 +311,10 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N)
 ```
 
     ##    period amplitude 
-    ##   100.000  1756.866
+    ##   100.000  1712.938
 
     ##    period amplitude 
-    ##  100.0000  711.6629
+    ##   100.000   658.355
 
     ##    period amplitude 
-    ##   100.000  1949.286
+    ##   100.000  1947.885
