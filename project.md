@@ -307,19 +307,28 @@ stats_cycle <- function(x, burn = 200){
   frac_rising <- mean(dx > 0)
   skew_dx <- mean(((dx-mean(dx))/sd(dx))^3) 
   
-  return(c(period = period, amplitude = amplitude, rate_ratio = rate_ratio, frac_rising = frac_rising, skew_dx = skew_dx))
+  out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio, frac_rising = frac_rising, skew_dx = skew_dx)
+  return(round(out, 3))
 }
 ```
 
 ``` r
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N)
+t <- 1:500
+s <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
 
-    ##       period    amplitude   rate_ratio  frac_rising      skew_dx 
-    ##  100.0000000 1712.9382647    0.4498215    0.6321070   -1.2764496
+``` r
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(s)
+```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx 
-    ## 100.0000000 658.3549793   1.2630316   0.3244147   0.3197858
+    ##     100.000    1712.938       0.450       0.632      -1.276
 
-    ##       period    amplitude   rate_ratio  frac_rising      skew_dx 
-    ##  100.0000000 1947.8850656    0.5624575    0.5117057   -1.2825285
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
+    ##     100.000     658.355       1.263       0.324       0.320
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
+    ##     100.000    1947.885       0.562       0.512      -1.283
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
+    ##     100.000     932.499       1.000       0.498       0.005
