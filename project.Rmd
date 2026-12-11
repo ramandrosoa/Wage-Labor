@@ -284,7 +284,12 @@ stats_cycle <- function(x, burn = 200){
   b2 <- unname(coef(fit)[3])
   amplitude <- sqrt(b1^2+b2^2)
   
-  return(c(period = period, amplitude = amplitude))
+  dx <- diff(x)
+  rate_ratio <- max(dx)/-min(dx)
+  frac_rising <- mean(dx > 0)
+  skew_dx <- mean(((dx-mean(dx))/sd(dx))^3) 
+  
+  return(c(period = period, amplitude = amplitude, rate_ratio = rate_ratio, frac_rising = frac_rising, skew_dx = skew_dx))
 }
 ```
 

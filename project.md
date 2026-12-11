@@ -302,7 +302,12 @@ stats_cycle <- function(x, burn = 200){
   b2 <- unname(coef(fit)[3])
   amplitude <- sqrt(b1^2+b2^2)
   
-  return(c(period = period, amplitude = amplitude))
+  dx <- diff(x)
+  rate_ratio <- max(dx)/-min(dx)
+  frac_rising <- mean(dx > 0)
+  skew_dx <- mean(((dx-mean(dx))/sd(dx))^3) 
+  
+  return(c(period = period, amplitude = amplitude, rate_ratio = rate_ratio, frac_rising = frac_rising, skew_dx = skew_dx))
 }
 ```
 
@@ -310,11 +315,11 @@ stats_cycle <- function(x, burn = 200){
 stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N)
 ```
 
-    ##    period amplitude 
-    ##   100.000  1712.938
+    ##       period    amplitude   rate_ratio  frac_rising      skew_dx 
+    ##  100.0000000 1712.9382647    0.4498215    0.6321070   -1.2764496
 
-    ##    period amplitude 
-    ##   100.000   658.355
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
+    ## 100.0000000 658.3549793   1.2630316   0.3244147   0.3197858
 
-    ##    period amplitude 
-    ##   100.000  1947.885
+    ##       period    amplitude   rate_ratio  frac_rising      skew_dx 
+    ##  100.0000000 1947.8850656    0.5624575    0.5117057   -1.2825285
