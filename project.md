@@ -317,6 +317,15 @@ t <- 1:500
 s <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
 
+- rate_ratio ≈ 1 : rise and fall are equally steep; rate_ratio \< 1 :
+  falls are steeper; rate_ratio \> 1 : rises are steeper
+
+- frac_rising ≈ 0.5 : ups are as often as downs; frac_rising \> 0.5 :
+  more ups, slow building; frac_rising \< 0.5 : more downs, slow fall
+
+- skew_dx ≈ 0 : ups and downs are symmetric (sine); skew_dx \< 0 : small
+  gains, large losses; skew_dx \> 0 : small losses,large gains
+
 ``` r
 stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(s)
 ```
