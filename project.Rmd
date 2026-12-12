@@ -300,6 +300,24 @@ stats_cycle <- function(x, burn = 200){
   ev <- ev[order(ev$idx),]
   rownames(ev) <- NULL
   
+  swing <- data.frame()
+  for (a in 1:(nrow(ev)-1)){
+    i <- ev$idx[a];  j <- ev$idx[a + 1];  dur <- j - i
+    step <- x[(i + 1):j] / x[i:(j - 1)]            # period-to-period growth factors
+    if (ev$type[a] == "p") {                       # fall: peak -> trough
+      total <- (x[i] - x[j]) / x[i]                # share of the peak that is lost
+      rate  <- 1 - (1 - total)^(1 / dur)           # average loss per period
+      worst <- 1 - min(step)                       # steepest single-period fall
+      kind  <- "fall"
+    } else {                                       # rise: trough -> peak
+      total <- (x[j] - x[i]) / x[i]                # growth relative to the trough
+      rate  <- (1 + total)^(1 / dur) - 1           # average growth per period
+      worst <- max(step) - 1                       # steepest single-period rise
+      kind  <- "rise"
+    }
+    swing <- rbind(swing, data.frame(kind, from = i, to = j, dur, total, rate, worst))
+  }
+  
   out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio, frac_rising = frac_rising, skew_dx = skew_dx)
   return(round(out, 3))
 }
