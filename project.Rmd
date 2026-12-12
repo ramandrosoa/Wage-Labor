@@ -284,15 +284,41 @@ stats_cycle <- function(x, burn = 200){
   b2 <- unname(coef(fit)[3])
   amplitude <- sqrt(b1^2+b2^2)
   
-  dx <- diff(x)
+  dx <- diff(x) # changes from period to period:
   rate_ratio <- max(dx)/-min(dx)
   frac_rising <- mean(dx > 0)
   skew_dx <- mean(((dx-mean(dx))/sd(dx))^3) 
+  
+  # find peak and trough
+  pk <- which(dx[-length(dx)]>0 & dx[-1]<=0) +1
+  tr <- which(dx[-length(dx)]<0 & dx[-1]>=0) +1
+  
+  # store into a dataframe
+  ev <- data.frame(idx = c(pk, tr), 
+                   type = c(rep("p", length(pk)), rep("t", length(tr))))
+
+  ev <- ev[order(ev$idx),]
+  rownames(ev) <- NULL
   
   out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio, frac_rising = frac_rising, skew_dx = skew_dx)
   return(round(out, 3))
 }
 ```
+
+```{r}
+# toy
+x <- c(100, 130, 160, 120, 80, 100, 140, 170, 110, 70)
+dx <- diff(x)
+pk <- which(dx[-length(dx)]>0 & dx[-1]<=0) +1
+tr <- which(dx[-length(dx)]<0 & dx[-1]>=0) +1
+ev <- data.frame(idx = c(pk, tr),
+                 type = c(rep("p", length(pk)), rep("t", length(tr))))
+  
+ev <- ev[order(ev$idx),]
+rownames(ev) <- NULL
+print(ev)
+```
+
 
 ```{r}
 t <- 1:500
