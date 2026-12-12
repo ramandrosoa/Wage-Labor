@@ -302,7 +302,7 @@ stats_cycle <- function(x, burn = 200){
   b2 <- unname(coef(fit)[3])
   amplitude <- sqrt(b1^2+b2^2)
   
-  dx <- diff(x) # changes from period to period:
+  dx <- diff(x) # changes from period to period
   rate_ratio <- max(dx)/-min(dx)
   frac_rising <- mean(dx > 0)
   skew_dx <- mean(((dx-mean(dx))/sd(dx))^3) 
@@ -319,50 +319,34 @@ stats_cycle <- function(x, burn = 200){
   rownames(ev) <- NULL
   
   swing <- data.frame()
-  for (a in 1:(nrow(ev)-1)){
-    i <- ev$idx[a];  j <- ev$idx[a + 1];  dur <- j - i
-    step <- x[(i + 1):j] / x[i:(j - 1)]            # period-to-period growth factors
-    if (ev$type[a] == "p") {                       # fall: peak -> trough
-      total <- (x[i] - x[j]) / x[i]                # share of the peak that is lost
-      rate  <- 1 - (1 - total)^(1 / dur)           # average loss per period
-      worst <- 1 - min(step)                       # steepest single-period fall
-      kind  <- "fall"
-    } else {                                       # rise: trough -> peak
-      total <- (x[j] - x[i]) / x[i]                # growth relative to the trough
-      rate  <- (1 + total)^(1 / dur) - 1           # average growth per period
-      worst <- max(step) - 1                       # steepest single-period rise
-      kind  <- "rise"
-    }
-    swing <- rbind(swing, data.frame(kind, from = i, to = j, dur, total, rate, worst))
+  for (a in 1:(nrow(ev)-1)) {
+    i <- ev$idx[a];  j <- ev$idx[a + 1];  dur <- j - i # duration, one period
+  if (ev$type[a] == 'p') {
+    total <- (x[i] - x[j]) / x[i]
+    rate  <- 1 - (1 - total)^(1 / dur) 
+    kind <- "fall"
+  } else {
+    total <- (x[j] - x[i]) / x[i]
+    rate  <- (1 + total)^(1 / dur) - 1 
+    kind <- "rise"
+  }
+    swing <- rbind(swing, data.frame(kind, from=i, to=j, dur, total, rate))
   }
   
-  out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio, frac_rising = frac_rising, skew_dx = skew_dx)
+  mean_fall <- mean(swing$rate[swing$kind == "fall"])
+  mean_rise <- mean(swing$rate[swing$kind == "rise"])
+  
+  out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio,
+           frac_rising = frac_rising, skew_dx = skew_dx,
+           avg_fall = mean_fall, avg_rise = mean_rise)
+  
   return(round(out, 3))
 }
 ```
 
 ``` r
-# toy
-x <- c(100, 130, 160, 120, 80, 100, 140, 170, 110, 70)
-dx <- diff(x)
-pk <- which(dx[-length(dx)]>0 & dx[-1]<=0) +1
-tr <- which(dx[-length(dx)]<0 & dx[-1]>=0) +1
-ev <- data.frame(idx = c(pk, tr),
-                 type = c(rep("p", length(pk)), rep("t", length(tr))))
-  
-ev <- ev[order(ev$idx),]
-rownames(ev) <- NULL
-print(ev)
-```
-
-    ##   idx type
-    ## 1   3    p
-    ## 2   5    t
-    ## 3   8    p
-
-``` r
 t <- 1:500
-s <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
+sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
 
 - rate_ratio ≈ 1 : rise and fall are equally steep; rate_ratio \< 1 :
@@ -375,17 +359,25 @@ s <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(s)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
-    ##     100.000    1712.938       0.450       0.632      -1.276
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000    1712.938       0.450       0.632      -1.276       0.008 
+    ##    avg_rise 
+    ##       0.004
 
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
-    ##     100.000     658.355       1.263       0.324       0.320
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000     658.355       1.263       0.324       0.320       1.000 
+    ##    avg_rise 
+    ##         Inf
 
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
-    ##     100.000    1947.885       0.562       0.512      -1.283
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000    1947.885       0.562       0.512      -1.283       0.016 
+    ##    avg_rise 
+    ##       0.020
 
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx 
-    ##     100.000     932.499       1.000       0.498       0.005
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000     932.499       1.000       0.498       0.005       0.008 
+    ##    avg_rise 
+    ##       0.008
