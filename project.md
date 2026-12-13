@@ -286,6 +286,38 @@ legend("topleft",
 ![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
 
 ``` r
+find_swings <- function(x, thr) {
+  idx <- integer(0); type <- character(0)
+  dir <- 0 # dir: 0 = undecided, 1 = going up, -1 = going down
+  hi <- 1; lo <- 1   # position of the highest  and lowest values seen    
+  for (t in 2:length(x)) {
+    if (dir == 0) {                                 
+      if (x[t] > x[hi]) hi <- t
+      if (x[t] < x[lo]) lo <- t
+      if (x[t] - x[lo] >= thr) {
+        if (lo > 1) { idx <- c(idx, lo); type <- c(type, "t") }
+        dir <- 1; hi <- t
+      } else if (x[hi] - x[t] >= thr) {
+        if (hi > 1) { idx <- c(idx, hi); type <- c(type, "p") }
+        dir <- -1; lo <- t
+      }
+    } else if (dir == 1) {                           
+      if (x[t] > x[hi]) hi <- t
+      if (x[hi] - x[t] >= thr) {                     
+        idx <- c(idx, hi); type <- c(type, "p"); dir <- -1; lo <- t
+      }
+    } else {                                         
+      if (x[t] < x[lo]) lo <- t
+      if (x[t] - x[lo] >= thr) {                    
+        idx <- c(idx, lo); type <- c(type, "t"); dir <- 1; hi <- t
+      }
+    }
+  }
+  data.frame(idx = idx, type = type)
+}
+```
+
+``` r
 stats_cycle <- function(x, burn = 200){
   
   x <- x[(burn+1):length(x)] # drop the first 200 periods
@@ -308,15 +340,15 @@ stats_cycle <- function(x, burn = 200){
   skew_dx <- mean(((dx-mean(dx))/sd(dx))^3) 
   
   # find peak and trough
-  pk <- which(dx[-length(dx)]>0 & dx[-1]<=0) +1
-  tr <- which(dx[-length(dx)]<0 & dx[-1]>=0) +1
-  
-  # store into a dataframe
-  ev <- data.frame(idx = c(pk, tr), 
-                   type = c(rep("p", length(pk)), rep("t", length(tr))))
+  #pk <- which(dx[-length(dx)]>0 & dx[-1]<=0) +1
+  #tr <- which(dx[-length(dx)]<0 & dx[-1]>=0) +1
+  #ev <- data.frame(idx = c(pk, tr), 
+                   #type = c(rep("p", length(pk)), rep("t", length(tr))))
 
-  ev <- ev[order(ev$idx),]
-  rownames(ev) <- NULL
+  #ev <- ev[order(ev$idx),]
+  #rownames(ev) <- NULL
+
+  ev <- find_swings(x, 0.6 * (max(x) - min(x)))
   
   swing <- data.frame()
   for (a in 1:(nrow(ev)-1)) {
@@ -363,9 +395,9 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000    1712.938       0.450       0.632      -1.276       0.008 
+    ##     100.000    1712.938       0.450       0.632      -1.276       0.010 
     ##    avg_rise 
-    ##       0.004
+    ##       0.006
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     658.355       1.263       0.324       0.320       1.000 
@@ -373,9 +405,9 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
     ##         Inf
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000    1947.885       0.562       0.512      -1.283       0.016 
+    ##     100.000    1947.885       0.562       0.512      -1.283       0.028 
     ##    avg_rise 
-    ##       0.020
+    ##       0.012
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.008 
