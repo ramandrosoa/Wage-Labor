@@ -3,7 +3,7 @@ Simulations
 
 ``` r
 set.seed(1)
-T_len <- 500
+T_len <- 1000
 
 a1 <- 0.4      
 a2 <- 0.6      
@@ -15,7 +15,7 @@ nu <- 20
 t0 <- nu + 1
 w_min <- 5
 #W <- 1000
-gamma <- 0.25
+gamma <- 0.4
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
@@ -382,19 +382,19 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000    1712.938       0.450       0.632      -1.276       0.010 
+    ##     160.000    1025.531       0.332       0.695      -2.255       0.003 
     ##    avg_rise 
-    ##       0.006
+    ##       0.001
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000     658.355       1.263       0.324       0.320       1.000 
+    ##     160.000     504.981       0.793       0.522      -0.339       1.000 
     ##    avg_rise 
     ##         Inf
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000    1947.885       0.562       0.512      -1.283       0.028 
+    ##     160.000     542.770       0.551       0.502      -1.273       0.005 
     ##    avg_rise 
-    ##       0.012
+    ##       0.003
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.008 
@@ -406,10 +406,10 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   10261   11058   10599   12339   14966
+    ##    2000   19190   19369   18241   20759   21392
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   367.7   487.4   970.8  1386.0      20
+    ##     0.0     0.0   305.2   390.4   701.3  1107.7      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3675    5350    6318    6500    8008    9091
+    ##    3874    8379    9143    8702    9475    9640
