@@ -253,39 +253,6 @@ for (t in (t0+1):T_len) {
 ```
 
 ``` r
-summary(C) ; summary(A) ; summary(N)
-```
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   10261   11058   10599   12339   14966
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   367.7   487.4   970.8  1386.0      20
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3675    5350    6318    6500    8008    9091
-
-``` r
-plot(C, type = "s", col = "#378ADD", lwd = 2,
-     ylim = range(c(C, A, N), na.rm = TRUE, finite = TRUE), 
-     ylab = "Values", xlab = "Years")
-
-lines(A, type = "s", col = "red", lwd = 2)
-lines(N, type = "s", col = "#D97706", lwd = 2)
-
-legend("topleft", 
-       legend = c("Capital", "Aspirants", "Population"), 
-       col = c("#378ADD", "red", "#D97706"), 
-       lty = 1, 
-       lwd = 2,
-       cex = 0.6,        # Shrinks text & box size (default is 1)
-       y.intersp = 0.8,  # Tightens vertical spacing between lines
-       seg.len = 1.2)    # Shortens the colored sample lines
-```
-
-![](project_files/figure-gfm/unnamed-chunk-15-1.png)<!-- -->
-
-``` r
 find_swings <- function(x, thr) {
   idx <- integer(0); type <- character(0)
   dir <- 0 # dir: 0 = undecided, 1 = going up, -1 = going down
@@ -351,7 +318,7 @@ stats_cycle <- function(x, burn = 200){
   ev <- find_swings(x, 0.6 * (max(x) - min(x)))
   
   swing <- data.frame()
-  for (a in 1:(nrow(ev)-1)) {
+  for (a in 1:(nrow(ev)-1) ) {
     i <- ev$idx[a];  j <- ev$idx[a + 1];  dur <- j - i # duration, one period
   if (ev$type[a] == 'p') {
     total <- (x[i] - x[j]) / x[i]
@@ -380,6 +347,26 @@ stats_cycle <- function(x, burn = 200){
 t <- 1:500
 sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
+
+``` r
+plot(C, type = "s", col = "#378ADD", lwd = 2,
+     ylim = range(c(C, A, N), na.rm = TRUE, finite = TRUE), 
+     ylab = "Values", xlab = "Years")
+
+lines(A, type = "s", col = "red", lwd = 2)
+lines(N, type = "s", col = "#D97706", lwd = 2)
+
+legend("topleft", 
+       legend = c("Capital", "Aspirants", "Population"), 
+       col = c("#378ADD", "red", "#D97706"), 
+       lty = 1, 
+       lwd = 2,
+       cex = 0.6,        # Shrinks text & box size (default is 1)
+       y.intersp = 0.8,  # Tightens vertical spacing between lines
+       seg.len = 1.2)    # Shortens the colored sample lines
+```
+
+![](project_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
 
 - rate_ratio ≈ 1 : rise and fall are equally steep; rate_ratio \< 1 :
   falls are steeper; rate_ratio \> 1 : rises are steeper
@@ -413,3 +400,16 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
     ##     100.000     932.499       1.000       0.498       0.005       0.008 
     ##    avg_rise 
     ##       0.008
+
+``` r
+summary(C) ; summary(A) ; summary(N)
+```
+
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##    2000   10261   11058   10599   12339   14966
+
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
+    ##     0.0     0.0   367.7   487.4   970.8  1386.0      20
+
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##    3675    5350    6318    6500    8008    9091
