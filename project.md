@@ -335,8 +335,8 @@ stats_cycle <- function(x, burn = 200){
   n_fall <- sum(swing$kind == "fall")
   #n_rise <- sum(swing$kind == "rise")
   
-  mean_fall <- mean(swing$rate[swing$kind == "fall"])
-  mean_rise <- mean(swing$rate[swing$kind == "rise"])
+  mean_fall <- mean(swing$total[swing$kind == "fall"])
+  mean_rise <- mean(swing$total[swing$kind == "rise"])
   
   out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio,
            frac_rising = frac_rising, skew_dx = skew_dx,
@@ -386,9 +386,9 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     160.000    1025.531       0.332       0.695      -2.255       0.003 
+    ##     160.000    1025.531       0.332       0.695      -2.255       0.105 
     ##    avg_rise      n_fall 
-    ##       0.001       4.000
+    ##       0.117       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     160.000     504.981       0.793       0.522      -0.339       1.000 
@@ -396,14 +396,14 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
     ##         Inf       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     160.000     542.770       0.551       0.502      -1.273       0.005 
+    ##     160.000     542.770       0.551       0.502      -1.273       0.166 
     ##    avg_rise      n_fall 
-    ##       0.003       4.000
+    ##       0.201       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000     932.499       1.000       0.498       0.005       0.008 
+    ##     100.000     932.499       1.000       0.498       0.005       0.333 
     ##    avg_rise      n_fall 
-    ##       0.008       2.000
+    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N)

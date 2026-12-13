@@ -328,8 +328,8 @@ stats_cycle <- function(x, burn = 200){
   n_fall <- sum(swing$kind == "fall")
   #n_rise <- sum(swing$kind == "rise")
   
-  mean_fall <- mean(swing$rate[swing$kind == "fall"])
-  mean_rise <- mean(swing$rate[swing$kind == "rise"])
+  mean_fall <- mean(swing$total[swing$kind == "fall"])
+  mean_rise <- mean(swing$total[swing$kind == "rise"])
   
   out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio,
            frac_rising = frac_rising, skew_dx = skew_dx,
