@@ -283,7 +283,7 @@ stats_cycle <- function(x, burn = 200){
   x <- x[(burn+1):length(x)] # drop the first 200 periods
   x <- x[!is.na(x)]
   t <- seq_along(x) 
-  xd <- residuals(lm(x~t)) # detrending
+  xd <- residuals(lm(x~t)) # detrend 
 
   p <- spec.pgram(xd, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
@@ -324,13 +324,17 @@ stats_cycle <- function(x, burn = 200){
   }
     swing <- rbind(swing, data.frame(kind, from=i, to=j, dur, total, rate))
   }
+
+  n_fall <- sum(swing$kind == "fall")
+  #n_rise <- sum(swing$kind == "rise")
   
   mean_fall <- mean(swing$rate[swing$kind == "fall"])
   mean_rise <- mean(swing$rate[swing$kind == "rise"])
   
   out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio,
            frac_rising = frac_rising, skew_dx = skew_dx,
-           avg_fall = mean_fall, avg_rise = mean_rise)
+           avg_fall = mean_fall, avg_rise = mean_rise, 
+           n_fall = n_fall)
   
   return(round(out, 3))
 }

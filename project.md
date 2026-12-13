@@ -290,7 +290,7 @@ stats_cycle <- function(x, burn = 200){
   x <- x[(burn+1):length(x)] # drop the first 200 periods
   x <- x[!is.na(x)]
   t <- seq_along(x) 
-  xd <- residuals(lm(x~t)) # detrending
+  xd <- residuals(lm(x~t)) # detrend 
 
   p <- spec.pgram(xd, plot = FALSE)
   best_freq <- p$freq[which.max(p$spec)] # find dominant frequency 
@@ -331,13 +331,17 @@ stats_cycle <- function(x, burn = 200){
   }
     swing <- rbind(swing, data.frame(kind, from=i, to=j, dur, total, rate))
   }
+
+  n_fall <- sum(swing$kind == "fall")
+  #n_rise <- sum(swing$kind == "rise")
   
   mean_fall <- mean(swing$rate[swing$kind == "fall"])
   mean_rise <- mean(swing$rate[swing$kind == "rise"])
   
   out <- c(period = period, amplitude = amplitude, rate_ratio = rate_ratio,
            frac_rising = frac_rising, skew_dx = skew_dx,
-           avg_fall = mean_fall, avg_rise = mean_rise)
+           avg_fall = mean_fall, avg_rise = mean_rise, 
+           n_fall = n_fall)
   
   return(round(out, 3))
 }
@@ -383,23 +387,23 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     160.000    1025.531       0.332       0.695      -2.255       0.003 
-    ##    avg_rise 
-    ##       0.001
+    ##    avg_rise      n_fall 
+    ##       0.001       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     160.000     504.981       0.793       0.522      -0.339       1.000 
-    ##    avg_rise 
-    ##         Inf
+    ##    avg_rise      n_fall 
+    ##         Inf       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     160.000     542.770       0.551       0.502      -1.273       0.005 
-    ##    avg_rise 
-    ##       0.003
+    ##    avg_rise      n_fall 
+    ##       0.003       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.008 
-    ##    avg_rise 
-    ##       0.008
+    ##    avg_rise      n_fall 
+    ##       0.008       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N)
