@@ -32,7 +32,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-gamma <- 0.4
+gamma <- 0.5
 tau <- 5
 lambda <- 0.05
 mu <- 0.9
@@ -66,15 +66,15 @@ A[t0] <- 50
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
-theta <- seq(1, 0.01, length.out = T_len)   # automation (declining)
-Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
+theta <- seq(1, 0.7, length.out = T_len)   # automation (declining)
+#Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
 W <- 1000
 kappa <- 0.4
 #theta <- rep(1, T_len)
-#Z <- rep(6.7, T_len)
+Z <- rep(6.7, T_len)
 ```
 
 
@@ -365,7 +365,7 @@ legend("topleft",
 
 
 ```{r}
-#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
 ```{r}
