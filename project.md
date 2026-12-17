@@ -33,10 +33,6 @@ xi_A <- 0.1
 s <- 0.4 # surplus incorporated into the capital
 H <- 50 # length of a cycle
 
-
-#N_test <- seq(40, by = 2, length.out = T_len)  
-#C_test <- seq(30, by = 3, length.out = T_len)   
-
 phi <- cnt <- v <- rep(NA, T_len)
 phi[1] <- 0;  cnt[1] <- 1;  v[1] <- 0 # phase indicator (expansion = 0), counter, latch
 ```
@@ -51,15 +47,15 @@ A[t0] <- 50
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
-#theta <- seq(1, 0.3, length.out = T_len)   # automation (declining)
-#Z <- seq(1, by = 0.2, length.out = T_len)      # time varying technology parameter (increasing)
+theta <- seq(1, 0.01, length.out = T_len)   # automation (declining)
+Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
 W <- 1000
 kappa <- 0.4
-theta <- rep(1, T_len)
-Z <- rep(6.7, T_len)
+#theta <- rep(1, T_len)
+#Z <- rep(6.7, T_len)
 ```
 
 ``` r
@@ -378,38 +374,18 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     160.000    1025.531       0.332       0.695      -2.255       0.105 
-    ##    avg_rise      n_fall 
-    ##       0.117       4.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     160.000     504.981       0.793       0.522      -0.339       1.000 
-    ##    avg_rise      n_fall 
-    ##         Inf       4.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     160.000     542.770       0.551       0.502      -1.273       0.166 
-    ##    avg_rise      n_fall 
-    ##       0.201       4.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000     932.499       1.000       0.498       0.005       0.333 
-    ##    avg_rise      n_fall 
-    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N)
 ```
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   19190   19369   18241   20759   21392
+    ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
+    ##     137.4     930.4    4325.6   65208.9   36967.7 1827537.3
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   305.2   390.4   701.3  1107.7      20
+    ##       0       0       0    6481    2033  135955      20
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3874    8379    9143    8702    9475    9640
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    ##    1.000    1.000    2.256  512.039  135.074 6013.232
