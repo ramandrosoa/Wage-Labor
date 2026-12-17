@@ -14,7 +14,6 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 5
-#W <- 1000
 gamma <- 0.4
 tau <- 5
 lambda <- 0.05
@@ -322,19 +321,16 @@ stats_cycle <- function(x, burn = 200){
     i <- ev$idx[a];  j <- ev$idx[a + 1];  dur <- j - i # duration, one period
   if (ev$type[a] == 'p') {
     total <- (x[i] - x[j]) / x[i]
-    #rate  <- 1 - (1 - total)^(1 / dur) 
     kind <- "fall"
   } else {
     total <- (x[j] - x[i]) / x[i]
-    #rate  <- (1 + total)^(1 / dur) - 1 
     kind <- "rise"
   }
     swing <- rbind(swing, data.frame(kind, from=i, to=j, dur, total))
   }
 
   n_fall <- sum(swing$kind == "fall")
-  #n_rise <- sum(swing$kind == "rise")
-  
+
   mean_fall <- mean(swing$total[swing$kind == "fall"])
   mean_rise <- mean(swing$total[swing$kind == "rise"])
   
