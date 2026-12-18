@@ -42,7 +42,7 @@ N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
 N[1:t0] <- 5000
-C[1:t0] <- 31000
+C[1:t0] <- 3000
 A[t0] <- 50
 R1[1:t0] <- 0
 
@@ -225,8 +225,8 @@ for (t in (t0+1):T_len) {
                       nu = nu, alpha = alpha, theta = theta_t, Z = Z_t, C_prev = C_prev)$root
   w[t] <- max(w_sol[t], w_min)
   
-  Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
-  Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
+  Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w_min)
+  Ls <- func_labor_supply(w_min, w0, k, psi_max, N_lag)
   R1[t] <- max(Ls-Ld, 0)
   
   Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
@@ -246,6 +246,16 @@ for (t in (t0+1):T_len) {
   
 }
 ```
+
+``` r
+Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w_min)
+Ls <- func_labor_supply(w_min, w0, k, psi_max, N_lag)
+
+excess_min <- Ld-Ls
+excess_min
+```
+
+    ## [1] 629.5587
 
 ``` r
 find_swings <- function(x, thr) {
@@ -362,7 +372,7 @@ legend("topleft",
        seg.len = 1.2)    # Shortens the colored sample lines
 ```
 
-![](project_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
+![](project_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
 
 - rate_ratio ≈ 1 : rise and fall are equally steep; rate_ratio \< 1 :
   falls are steeper; rate_ratio \> 1 : rises are steeper
@@ -378,19 +388,19 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     765.848       0.290       0.757      -2.284       0.143 
+    ##     100.000    2049.713       0.367       0.758      -1.914       0.359 
     ##    avg_rise      n_fall 
-    ##       0.155       4.000
+    ##       0.563       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     397.329       0.857       0.359       0.069       1.000 
+    ##     100.000     414.393       0.666       0.224      -0.773       1.000 
     ##    avg_rise      n_fall 
     ##         Inf       5.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     586.294       0.693       0.506      -0.714       0.275 
+    ##     100.000    1073.512       0.400       0.528      -2.064       0.703 
     ##    avg_rise      n_fall 
-    ##       0.367       5.000
+    ##       2.482       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.333 
@@ -402,10 +412,10 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   16272   22073   23358   23176   24597   31000
+    ##    3000   16847   20153   19042   22918   27552
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   114.1   337.4   663.4  1196.9      20
+    ##     0.0     0.0     0.0   258.7   272.3  1595.8      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    5000    7924    8834    8524    9416    9656
+    ##    1808    5785    8042    7404    9169    9647
