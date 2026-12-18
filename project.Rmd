@@ -31,7 +31,7 @@ k <- 0.5
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
-w_min <- 7
+w_min <- 5
 gamma <- 0.5
 tau <- 5
 lambda <- 0.05
