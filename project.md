@@ -13,7 +13,7 @@ k <- 0.5
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
-w_min <- 5
+w_min <- 9
 gamma <- 0.5
 tau <- 5
 lambda <- 0.05
@@ -42,7 +42,7 @@ N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
 N[1:t0] <- 5000
-C[1:t0] <- 2000
+C[1:t0] <- 31000
 A[t0] <- 50
 R1[1:t0] <- 0
 
@@ -378,19 +378,19 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     747.791       0.286       0.760      -2.295       0.144 
+    ##     114.286     765.848       0.290       0.757      -2.284       0.143 
     ##    avg_rise      n_fall 
-    ##       0.156       4.000
+    ##       0.155       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     402.536       0.863       0.343       0.075       1.000 
+    ##     114.286     397.329       0.857       0.359       0.069       1.000 
     ##    avg_rise      n_fall 
     ##         Inf       5.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     565.586       0.685       0.567      -0.742       0.275 
+    ##     114.286     586.294       0.693       0.506      -0.714       0.275 
     ##    avg_rise      n_fall 
-    ##       0.344       5.000
+    ##       0.367       5.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.333 
@@ -402,10 +402,10 @@ summary(C) ; summary(A) ; summary(N)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2000   21784   23065   21247   24238   26301
+    ##   16272   22073   23358   23176   24597   31000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##    0.00    0.00   99.89  332.84  658.86 1198.59      20
+    ##     0.0     0.0   114.1   337.4   663.4  1196.9      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3817    7880    8732    8408    9344    9656
+    ##    5000    7924    8834    8524    9416    9656

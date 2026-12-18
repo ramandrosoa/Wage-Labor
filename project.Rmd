@@ -31,7 +31,7 @@ k <- 0.5
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
-w_min <- 5
+w_min <- 9
 gamma <- 0.5
 tau <- 5
 lambda <- 0.05
@@ -61,7 +61,7 @@ N <- C <- A <- w <- w_sol <- R1 <- rep(NA, T_len)
 
 # initial condition
 N[1:t0] <- 5000
-C[1:t0] <- 2000
+C[1:t0] <- 31000
 A[t0] <- 50
 R1[1:t0] <- 0
 
