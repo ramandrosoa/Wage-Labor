@@ -215,8 +215,8 @@ for (t in (t0+1):T_len) {
                       nu = nu, alpha = alpha, theta = theta_t, Z = Z_t, C_prev = C_prev)$root
   w[t] <- max(w_sol[t], w_min)
   
-  Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w_min)
-  Ls <- func_labor_supply(w_min, w0, k, psi_max, N_lag)
+  Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
+  Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
   R1[t] <- max(Ls-Ld, 0)
   
   Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
@@ -238,13 +238,6 @@ for (t in (t0+1):T_len) {
 
 ```
 
-```{r}
-Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w_min)
-Ls <- func_labor_supply(w_min, w0, k, psi_max, N_lag)
-
-excess_min <- Ld-Ls
-excess_min
-```
 
 
 ```{r}
@@ -380,6 +373,8 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```{r}
 summary(C) ; summary(A) ; summary(N)
 ```
+
+
 
 
 
