@@ -14,7 +14,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 10.5
-gamma <- 0.5
+gamma <- 0.4
 tau <- 5
 lambda <- 0.25
 mu <- 0.9
@@ -47,7 +47,16 @@ A[t0] <- 50
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
-theta <- seq(1, 0.7, length.out = T_len)   # automation (declining)
+t_start <- 300
+theta_end <- 0.6
+theta <- rep(1, length.out = T_len)   # automation (declining)
+theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
+```
+
+    ## Warning in theta[t_start + 1:T_len] <- seq(1, theta_end, length.out = T_len - :
+    ## number of items to replace is not a multiple of replacement length
+
+``` r
 #Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
 
 #W <- seq(1000, by = 20, length.out = T_len)
@@ -367,10 +376,9 @@ plot(C, type = "s", col = "#378ADD", lwd = 2,
 lines(A, type = "s", col = "red", lwd = 2)
 lines(N, type = "s", col = "#D97706", lwd = 2)
 lines(R1, type = "s", col = "#000000", lwd = 2)
-
 legend("topleft", 
-       legend = c("Capital", "Aspirants", "Reserve Army", "Population"), 
-       col = c("#378ADD", "red","#000000", "#D97706"), 
+       legend = c("Capital", "Aspirants", "Reserve Army","Population"), 
+       col = c("#378ADD", "red","#000000" ,"#D97706"), 
        lty = 1, 
        lwd = 2,
        cex = 0.6,        # Shrinks text & box size (default is 1)
@@ -398,13 +406,13 @@ summary(C) ; summary(A) ; summary(N) ; summary(R1)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3000   21686   23099   21285   24199   26304
+    ##    2540   12811   17332   15427   19330   22251
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   124.5   345.4   683.4  1198.3      20
+    ##     0.0     0.0     0.0   322.7   642.5  1379.9      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    5000    7911    8765    8494    9342    9643
+    ##    4077    6522    7899    7647    8988    9548
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00    0.00    0.00   13.02    0.00  226.55
+    ##    0.00    0.00    0.00   79.17  130.93  407.30
