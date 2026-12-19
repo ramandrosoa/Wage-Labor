@@ -232,10 +232,10 @@ for (t in (t0+1):T_len) {
     Ls <-  Ld_floor
     R1 <- Ld - Ls
   } else {
-    w_sol[t] <- uniroot(solver, lower = w_min , upper = 1000, 
+    w[t] <- uniroot(solver, lower = w_min , upper = 1000, 
                       w0 = w0, k = k, psi_max = psi_max, N_lag = N_lag,
                       nu = nu, alpha = alpha, theta = theta_t, Z = Z_t, C_prev = C_prev)$root
-    w[t] <- max(w_sol[t], w_min)
+    #w[t] <- max(w_sol[t], w_min)
     Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
     Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
     R1[t] <- 0 # No R1
