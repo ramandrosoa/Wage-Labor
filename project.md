@@ -13,7 +13,7 @@ k <- 0.5
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
-w_min <- 9
+w_min <- 10.5
 gamma <- 0.5
 tau <- 5
 lambda <- 0.05
@@ -229,8 +229,8 @@ for (t in (t0+1):T_len) {
   if (Ld_floor - Ls_floor <=0 ) {
     w[t] <- w_min
     Ld <- Ld_floor
-    Ls <-  Ld_floor
-    R1 <- Ld - Ls
+    Ls <-  Ls_floor
+    R1[t] <- Ls - Ld
   } else {
     w[t] <- uniroot(solver, lower = w_min , upper = 1000, 
                       w0 = w0, k = k, psi_max = psi_max, N_lag = N_lag,
@@ -241,7 +241,7 @@ for (t in (t0+1):T_len) {
     R1[t] <- 0 # No R1
   } 
   
-  R1[t] <- max(Ls-Ld, 0)
+  #R1[t] <- max(Ls-Ld, 0)
   
   Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
   rho <- Y-w[t]*Ld 
@@ -365,10 +365,11 @@ plot(C, type = "s", col = "#378ADD", lwd = 2,
 
 lines(A, type = "s", col = "red", lwd = 2)
 lines(N, type = "s", col = "#D97706", lwd = 2)
+lines(R1, type = "s", col = "#000000", lwd = 2)
 
 legend("topleft", 
-       legend = c("Capital", "Aspirants", "Population"), 
-       col = c("#378ADD", "red", "#D97706"), 
+       legend = c("Capital", "Aspirants", "Reserve Army", "Population"), 
+       col = c("#378ADD", "red","#000000", "#D97706"), 
        lty = 1, 
        lwd = 2,
        cex = 0.6,        # Shrinks text & box size (default is 1)
@@ -392,19 +393,19 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     756.857       0.284       0.757      -2.293       0.143 
+    ##     114.286     851.335       0.286       0.727      -2.358       0.144 
     ##    avg_rise      n_fall 
-    ##       0.156       4.000
+    ##       0.151       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     402.448       0.861       0.349       0.068       1.000 
+    ##     114.286     436.596       0.864       0.349       0.110       1.000 
     ##    avg_rise      n_fall 
     ##         Inf       5.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     576.322       0.688       0.586      -0.741       0.275 
+    ##     114.286     593.376       0.882       0.607      -0.695       0.259 
     ##    avg_rise      n_fall 
-    ##       0.342       5.000
+    ##       0.343       5.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.333 
@@ -412,14 +413,17 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
     ##       0.500       2.000
 
 ``` r
-summary(C) ; summary(A) ; summary(N)
+summary(C) ; summary(A) ; summary(N) ; summary(R1)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3000   21832   23109   21476   24293   26307
+    ##    3000   21829   23129   21328   24258   26304
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   105.0   334.5   658.1  1199.2      20
+    ##     0.0     0.0   108.5   336.3   667.9  1198.3      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    4843    7886    8748    8465    9366    9655
+    ##    5000    7912    8767    8494    9322    9643
+
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##    0.00    0.00    0.00   12.31    0.00  226.55
