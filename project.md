@@ -219,14 +219,28 @@ for (t in (t0+1):T_len) {
   A_prev <- A[t-1]
   theta_t <- theta[t]
   Z_t <- Z[t]
-
-  w_sol[t] <- uniroot(solver, lower = w_min , upper = 1000, 
+  
+  #Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
+  #Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
+  
+  Ld_floor <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w_min)
+  Ls_floor <- func_labor_supply(w_min, w0, k, psi_max, N_lag)
+  
+  if (Ld_floor - Ls_floor <=0 ) {
+    w[t] <- w_min
+    Ld <- Ld_floor
+    Ls <-  Ld_floor
+    R1 <- Ld - Ls
+  } else {
+    w_sol[t] <- uniroot(solver, lower = w_min , upper = 1000, 
                       w0 = w0, k = k, psi_max = psi_max, N_lag = N_lag,
                       nu = nu, alpha = alpha, theta = theta_t, Z = Z_t, C_prev = C_prev)$root
-  w[t] <- max(w_sol[t], w_min)
+    w[t] <- max(w_sol[t], w_min)
+    Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
+    Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
+    R1[t] <- 0 # No R1
+  } 
   
-  Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
-  Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
   R1[t] <- max(Ls-Ld, 0)
   
   Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
