@@ -64,7 +64,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 W <- 1000
 kappa <- 0.4
 #theta <- rep(1, T_len)
-Z <- rep(6.7, T_len)
+Z <- rep(7, T_len)
 ```
 
 ``` r
@@ -398,21 +398,41 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000    2830.667       0.436       0.640      -1.369       0.407 
+    ##    avg_rise      n_fall 
+    ##       0.655       5.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000     651.067       0.713       0.252      -0.389       1.000 
+    ##    avg_rise      n_fall 
+    ##         Inf       7.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000    1885.772       0.448       0.543      -1.507       0.713 
+    ##    avg_rise      n_fall 
+    ##       2.922       7.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000     932.499       1.000       0.498       0.005       0.333 
+    ##    avg_rise      n_fall 
+    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N) ; summary(R1)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    2540   12811   17332   15427   19330   22251
+    ##    3000   14777   17325   16764   19414   24120
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0     0.0   322.7   642.5  1379.9      20
+    ##     0.0     0.0     0.0   395.3   899.6  1604.0      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    4077    6522    7899    7647    8988    9548
+    ##    1603    5000    6310    6319    8064    9260
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00    0.00    0.00   79.17  130.93  407.30
+    ##    0.00    0.00    0.00   28.71    0.00  419.38

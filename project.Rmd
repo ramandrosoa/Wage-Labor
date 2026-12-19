@@ -77,7 +77,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 W <- 1000
 kappa <- 0.4
 #theta <- rep(1, T_len)
-Z <- rep(6.7, T_len)
+Z <- rep(7, T_len)
 ```
 
 
@@ -385,7 +385,7 @@ legend("topleft",
 
 
 ```{r}
-#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
 ```{r}
