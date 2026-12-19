@@ -34,7 +34,7 @@ t0 <- nu + 1
 w_min <- 10.5
 gamma <- 0.5
 tau <- 5
-lambda <- 0.05
+lambda <- 0.25
 mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
@@ -213,10 +213,11 @@ for (t in (t0+1):T_len) {
   #Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
   #Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
   
+  # excess demand at the minimum wage
   Ld_floor <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w_min)
   Ls_floor <- func_labor_supply(w_min, w0, k, psi_max, N_lag)
   
-  if (Ld_floor - Ls_floor <=0 ) {
+  if (Ld_floor - Ls_floor <= 0 ) {
     w[t] <- w_min
     Ld <- Ld_floor
     Ls <-  Ls_floor
@@ -382,7 +383,7 @@ legend("topleft",
 
 
 ```{r}
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
 ```{r}

@@ -16,7 +16,7 @@ t0 <- nu + 1
 w_min <- 10.5
 gamma <- 0.5
 tau <- 5
-lambda <- 0.05
+lambda <- 0.25
 mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
@@ -223,10 +223,11 @@ for (t in (t0+1):T_len) {
   #Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
   #Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
   
+  # excess demand at the minimum wage
   Ld_floor <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w_min)
   Ls_floor <- func_labor_supply(w_min, w0, k, psi_max, N_lag)
   
-  if (Ld_floor - Ls_floor <=0 ) {
+  if (Ld_floor - Ls_floor <= 0 ) {
     w[t] <- w_min
     Ld <- Ld_floor
     Ls <-  Ls_floor
@@ -389,41 +390,21 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     851.335       0.286       0.727      -2.358       0.144 
-    ##    avg_rise      n_fall 
-    ##       0.151       4.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     436.596       0.864       0.349       0.110       1.000 
-    ##    avg_rise      n_fall 
-    ##         Inf       5.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     114.286     593.376       0.882       0.607      -0.695       0.259 
-    ##    avg_rise      n_fall 
-    ##       0.343       5.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000     932.499       1.000       0.498       0.005       0.333 
-    ##    avg_rise      n_fall 
-    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N) ; summary(R1)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3000   21829   23129   21328   24258   26304
+    ##    3000   21686   23099   21285   24199   26304
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   108.5   336.3   667.9  1198.3      20
+    ##     0.0     0.0   124.5   345.4   683.4  1198.3      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    5000    7912    8767    8494    9322    9643
+    ##    5000    7911    8765    8494    9342    9643
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00    0.00    0.00   12.31    0.00  226.55
+    ##    0.00    0.00    0.00   13.02    0.00  226.55
