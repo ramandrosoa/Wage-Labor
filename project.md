@@ -3,13 +3,13 @@ Simulations
 
 ``` r
 set.seed(1)
-T_len <- 1000
+T_len <- 1500
 
 a1 <- 0.4      
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.3 # controls how widely the reservation wages are spread
+k <- 0.25 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
@@ -21,7 +21,7 @@ mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
-rn <- 0.3
+rn <- 0.2
 K <- 10000
 zeta <- 0.01
 eps1 <- 0.01
@@ -61,7 +61,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
-W <- 500
+W <- 1500
 kappa <- 0.4
 #theta <- rep(1, T_len)
 Z <- rep(7, T_len)
@@ -410,16 +410,16 @@ summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
     ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##    0.991   13.566   86.163  428.898  358.460 4442.531
+    ##     7.68  1282.93  9223.62 10888.07 17387.48 35534.13
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0     0.0   365.9   221.6  5294.3      20
+    ##     0.0     0.0     0.0   297.7     0.0  2992.3      20
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##    1.000    1.197   17.781 1312.689 2454.410 8764.025
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##     1.0   502.4  2085.7  2755.8  4403.7  8997.2
 
-    ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
-    ##    0.0000    0.0000    0.1362  194.2579  372.3220 1443.2687
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##     0.0     0.0     0.0   157.6   173.2  1667.9
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.50   10.50   10.50   12.69   12.71   47.59      21
+    ##   10.50   10.50   11.04   12.26   12.60   35.92      21

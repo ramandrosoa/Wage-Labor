@@ -21,13 +21,13 @@ library(brms)
 
 ```{r}
 set.seed(1)
-T_len <- 1000
+T_len <- 1500
 
 a1 <- 0.4      
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.3 # controls how widely the reservation wages are spread
+k <- 0.25 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
@@ -39,7 +39,7 @@ mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
-rn <- 0.3
+rn <- 0.2
 K <- 10000
 zeta <- 0.01
 eps1 <- 0.01
@@ -74,7 +74,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
-W <- 500
+W <- 1500
 kappa <- 0.4
 #theta <- rep(1, T_len)
 Z <- rep(7, T_len)
