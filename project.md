@@ -9,7 +9,7 @@ a1 <- 0.4
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.25 # controls how widely the reservation wages are spread
+k <- 0.22 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
@@ -406,19 +406,19 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     225.000    7672.209       0.732       0.547      -0.841       0.874 
+    ##    1350.000    8793.995       0.663       0.582      -0.842       0.610 
     ##    avg_rise      n_fall 
-    ##       8.782       2.000
+    ##       1.588       1.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     112.500     614.283       0.535       0.222      -1.981       1.000 
+    ##     122.727     459.941       0.496       0.172      -2.440       1.000 
     ##    avg_rise      n_fall 
-    ##         Inf       7.000
+    ##         Inf       2.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     225.000    1688.717       0.446       0.585      -2.078       0.884 
+    ##    1350.000    2765.391       0.386       0.628      -2.170       0.832 
     ##    avg_rise      n_fall 
-    ##      22.752       5.000
+    ##       3.560       4.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.333 
@@ -429,17 +429,17 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3000   10999   23737   23478   34243   47414
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    ##     8.96  1559.61 10860.32 17388.21 32895.16 47218.31
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0     0.0   545.1   711.1  3522.9      20
+    ##     0.0     0.0     0.0   473.7   281.7  4482.3      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   156.9  2488.9  5251.0  5010.4  7283.4  9409.0
+    ##       1    3374    5569    5081    7350    9163
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0     0.0   177.1   190.1  1508.1
+    ##     0.0     0.0     0.0   431.6  1118.7  1833.1
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.50   10.50   11.51   11.55   12.05   18.96      21
+    ##   10.50   10.50   11.31   12.25   12.10   67.00      21
