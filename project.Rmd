@@ -27,7 +27,7 @@ a1 <- 0.4
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.5
+k <- 0.15
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
@@ -201,6 +201,12 @@ $$
 $$
 C_{ref}(t) = max_{c(t) - window} C(s)
 $$
+
+
+$$
+\psi(w) = \frac{\bar{\psi}_{max}}{1+e^{-k(w-w_0)}}
+$$
+
 
 
 ```{r}
@@ -385,11 +391,11 @@ legend("topleft",
 
 
 ```{r}
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
 ```{r}
-summary(C) ; summary(A) ; summary(N) ; summary(R1)
+summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
 
