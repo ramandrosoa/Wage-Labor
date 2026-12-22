@@ -269,7 +269,7 @@ for (t in (t0+1):T_len) {
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.3*excess
+  d <- dbase + kappa*loss + 0.5*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -402,24 +402,44 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     675.000    7905.833       0.854       0.519      -0.323       0.936 
+    ##    avg_rise      n_fall 
+    ##    2104.210       2.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     135.000     368.832       0.606       0.136      -1.894       1.000 
+    ##    avg_rise      n_fall 
+    ##         Inf       5.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     450.000    1176.590       0.418       0.566      -1.743       0.898 
+    ##    avg_rise      n_fall 
+    ##    1751.276       3.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000     932.499       1.000       0.498       0.005       0.333 
+    ##    avg_rise      n_fall 
+    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
     ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##     7.05    26.95   500.13  8353.27 17938.61 36298.27
+    ##     7.68  1282.93  9223.62 10888.07 17387.48 35534.13
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0     0.0   272.4     0.0  4536.2      20
+    ##     0.0     0.0     0.0   297.7     0.0  2992.3      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    1.00   24.05 1596.82 2853.15 5437.96 9133.48
+    ##     1.0   502.4  2085.7  2755.8  4403.7  8997.2
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00    0.00    0.00  230.31   56.84 1746.92
+    ##     0.0     0.0     0.0   157.6   173.2  1667.9
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.50   10.50   11.08   12.48   12.53   53.92      21
+    ##   10.50   10.50   11.04   12.26   12.60   35.92      21
