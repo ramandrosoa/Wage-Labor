@@ -269,7 +269,7 @@ for (t in (t0+1):T_len) {
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.5*excess
+  d <- dbase + kappa*loss + 0.3*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -410,16 +410,16 @@ summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
     ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##     7.68  1282.93  9223.62 10888.07 17387.48 35534.13
+    ##     7.05    26.95   500.13  8353.27 17938.61 36298.27
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0     0.0   297.7     0.0  2992.3      20
+    ##     0.0     0.0     0.0   272.4     0.0  4536.2      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     1.0   502.4  2085.7  2755.8  4403.7  8997.2
+    ##    1.00   24.05 1596.82 2853.15 5437.96 9133.48
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0     0.0   157.6   173.2  1667.9
+    ##    0.00    0.00    0.00  230.31   56.84 1746.92
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.50   10.50   11.04   12.26   12.60   35.92      21
+    ##   10.50   10.50   11.08   12.48   12.53   53.92      21
