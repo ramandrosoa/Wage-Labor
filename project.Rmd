@@ -27,7 +27,7 @@ a1 <- 0.4
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.22 # controls how widely the reservation wages are spread
+k <- 0.15 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
@@ -39,7 +39,7 @@ mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
-rn <- 0.2
+rn <- 0.3
 K <- 10000
 zeta <- 0.01
 eps1 <- 0.01
@@ -238,7 +238,7 @@ for (t in (t0+1):T_len) {
     #w[t] <- max(w_sol[t], w_min)
     Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
     Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
-    R1[t] <- 0 # No R1
+    R1[t] <- 0 
   } 
   
   #R1[t] <- max(Ls-Ld, 0)
@@ -255,7 +255,7 @@ for (t in (t0+1):T_len) {
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.5*excess
+  d <- dbase + kappa*loss + 0.1*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -391,7 +391,7 @@ legend("topleft",
 
 
 ```{r}
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
 ```{r}

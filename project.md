@@ -9,7 +9,7 @@ a1 <- 0.4
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.22 # controls how widely the reservation wages are spread
+k <- 0.15 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
@@ -21,7 +21,7 @@ mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
-rn <- 0.2
+rn <- 0.3
 K <- 10000
 zeta <- 0.01
 eps1 <- 0.01
@@ -252,7 +252,7 @@ for (t in (t0+1):T_len) {
     #w[t] <- max(w_sol[t], w_min)
     Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
     Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
-    R1[t] <- 0 # No R1
+    R1[t] <- 0 
   } 
   
   #R1[t] <- max(Ls-Ld, 0)
@@ -269,7 +269,7 @@ for (t in (t0+1):T_len) {
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.5*excess
+  d <- dbase + kappa*loss + 0.1*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -402,44 +402,24 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1350.000    8793.995       0.663       0.582      -0.842       0.610 
-    ##    avg_rise      n_fall 
-    ##       1.588       1.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     122.727     459.941       0.496       0.172      -2.440       1.000 
-    ##    avg_rise      n_fall 
-    ##         Inf       2.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1350.000    2765.391       0.386       0.628      -2.170       0.832 
-    ##    avg_rise      n_fall 
-    ##       3.560       4.000
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000     932.499       1.000       0.498       0.005       0.333 
-    ##    avg_rise      n_fall 
-    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##     8.96  1559.61 10860.32 17388.21 32895.16 47218.31
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##   568.3 17268.8 30340.7 26624.7 36582.2 47265.8
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0     0.0   473.7   281.7  4482.3      20
+    ##       0     129    1940    1941    3275    5006      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##       1    3374    5569    5081    7350    9163
+    ##    1683    4647    6076    5965    7514    9398
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0     0.0   431.6  1118.7  1833.1
+    ##     0.0     0.0     0.0   373.7   568.7  2486.1
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.50   10.50   11.31   12.25   12.10   67.00      21
+    ##   10.50   10.50   10.56   10.88   11.24   12.09      21
