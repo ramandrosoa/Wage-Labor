@@ -14,7 +14,7 @@ psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 10.5
-gamma <- 0.4
+gamma <- 0.5
 tau <- 5
 lambda <- 0.4
 mu <- 0.9
@@ -61,7 +61,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
-W <- 2000
+W <- 2500
 kappa <- 0.3
 #theta <- rep(1, T_len)
 Z <- rep(7, T_len)
@@ -402,24 +402,44 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##      90.000    6342.779       0.559       0.648      -1.153       0.553 
+    ##    avg_rise      n_fall 
+    ##       1.077       1.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##      90.000    1131.270       1.790       0.295       1.279       1.000 
+    ##    avg_rise      n_fall 
+    ##         Inf       7.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##      90.000     993.221       1.043       0.446       0.448       0.447 
+    ##    avg_rise      n_fall 
+    ##       0.824       8.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000     932.499       1.000       0.498       0.005       0.333 
+    ##    avg_rise      n_fall 
+    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   568.3 17268.8 30340.7 26624.7 36582.2 47265.8
+    ##    3000   39182   55599   49642   62369   71744
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0     129    1940    1941    3275    5006      20
+    ##     0.0     0.0   970.4  1420.8  2599.8  5175.2      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    1683    4647    6076    5965    7514    9398
+    ##    4445    6375    8202    7825    9353    9664
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0     0.0   373.7   568.7  2486.1
+    ##     0.0     0.0     0.0   312.5   421.1  2215.4
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.50   10.50   10.56   10.88   11.24   12.09      21
+    ##   10.50   10.50   11.25   11.25   11.95   12.22      21
