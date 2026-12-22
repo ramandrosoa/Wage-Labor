@@ -74,8 +74,8 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
-W <- 1500
-kappa <- 0.4
+W <- 2000
+kappa <- 0.3
 #theta <- rep(1, T_len)
 Z <- rep(7, T_len)
 ```
