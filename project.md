@@ -9,7 +9,7 @@ a1 <- 0.4
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.15
+k <- 0.3 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
@@ -61,7 +61,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
-W <- 1000
+W <- 500
 kappa <- 0.4
 #theta <- rep(1, T_len)
 Z <- rep(7, T_len)
@@ -409,17 +409,17 @@ legend("topleft",
 summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
 ```
 
-    ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
-    ##     2.872    25.296    78.002  2055.556   816.810 19566.219
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    ##    0.991   13.566   86.163  428.898  358.460 4442.531
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0     0.0   644.5   421.2  9314.5      20
+    ##     0.0     0.0     0.0   365.9   221.6  5294.3      20
 
     ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##    1.000    1.867   65.394 1784.497 3543.100 9642.217
+    ##    1.000    1.197   17.781 1312.689 2454.410 8764.025
 
     ##      Min.   1st Qu.    Median      Mean   3rd Qu.      Max. 
-    ##    0.0000    0.0000    0.3047  367.9466  723.9854 2602.3138
+    ##    0.0000    0.0000    0.1362  194.2579  372.3220 1443.2687
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   10.50   10.50   10.50   13.18   12.50   64.11      21
+    ##   10.50   10.50   10.50   12.69   12.71   47.59      21
