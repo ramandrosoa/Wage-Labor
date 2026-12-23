@@ -66,7 +66,7 @@ A[t0] <- 50
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
-t_start <- 300
+t_start <- 100
 theta_end <- 0.6
 theta <- rep(1, length.out = T_len)   # automation (declining)
 theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
@@ -406,11 +406,11 @@ legend("topleft",
 
 
 ```{r}
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
 ```{r}
-summary(C) ; summary(A) ; summary(N) ; summary(R1) ; summary(w)
+summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
 ```
 
 
