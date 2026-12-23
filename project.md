@@ -10,7 +10,7 @@ a2 <- 0.6
 alpha <- 0.3  
 w0 <- 15
 k <- 0.15 # controls how widely the reservation wages are spread
-psi_max <- 0.8
+psi_max <- 0.95
 nu <- 20
 t0 <- nu + 1
 w_min <- 11.5
@@ -48,7 +48,7 @@ R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
 t_start <- 100
-theta_end <- 0.6
+theta_end <- 0.75
 theta <- rep(1, length.out = T_len)   # automation (declining)
 theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 ```
@@ -420,7 +420,7 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.8517262
+    ## [1] -0.8314425
 
 ``` r
 #stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
@@ -430,17 +430,17 @@ cor(R1, C, method = "pearson")
 summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
 ```
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##    69.95  8931.80 43982.95 41884.08 71497.23 84357.07
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##    3000   33676   61229   54045   73476   85894
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    4303    7206    8119    7914    9152    9645
+    ##    5000    7694    8425    8215    9026    9641
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0       0     815    1585    3838      20
+    ##       0       0    1749    1724    3257    4241      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0   954.0   886.3  1702.3  2198.9
+    ##     0.0     0.0   366.5   769.8  1532.0  2764.5
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   11.50   11.50   11.50   11.63   11.75   12.10      21
+    ##   11.50   11.50   11.50   11.65   11.80   12.19      21

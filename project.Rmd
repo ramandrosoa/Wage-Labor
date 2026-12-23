@@ -28,7 +28,7 @@ a2 <- 0.6
 alpha <- 0.3  
 w0 <- 15
 k <- 0.15 # controls how widely the reservation wages are spread
-psi_max <- 0.8
+psi_max <- 0.95
 nu <- 20
 t0 <- nu + 1
 w_min <- 11.5
@@ -67,7 +67,7 @@ R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
 t_start <- 100
-theta_end <- 0.6
+theta_end <- 0.75
 theta <- rep(1, length.out = T_len)   # automation (declining)
 theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 #Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
