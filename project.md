@@ -417,6 +417,12 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
+cor(R1, C, method = "pearson")
+```
+
+    ## [1] -0.8517262
+
+``` r
 #stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 

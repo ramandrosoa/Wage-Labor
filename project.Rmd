@@ -404,6 +404,11 @@ legend("topleft",
 
 - skew_dx  ≈ 0 : ups and downs are symmetric (sine); skew_dx < 0 : small gains, large losses; skew_dx > 0 : small losses,large gains 
 
+```{r}
+cor(R1, C, method = "pearson")
+```
+
+
 
 ```{r}
 #stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
