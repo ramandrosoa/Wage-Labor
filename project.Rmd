@@ -411,7 +411,7 @@ cor(R1, C, method = "pearson")
 
 
 ```{r}
-#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
 ```{r}

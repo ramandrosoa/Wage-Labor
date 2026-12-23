@@ -423,8 +423,28 @@ cor(R1, C, method = "pearson")
     ## [1] -0.6795121
 
 ``` r
-#stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     112.500   10346.597       0.546       0.562      -0.754         NaN 
+    ##    avg_rise      n_fall 
+    ##       1.984       0.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     112.500    2183.118       0.813       0.329       0.122       1.000 
+    ##    avg_rise      n_fall 
+    ##         Inf      11.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     112.500    2909.108       1.596       0.557       0.540       0.677 
+    ##    avg_rise      n_fall 
+    ##       2.011       6.000
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     100.000     932.499       1.000       0.498       0.005       0.333 
+    ##    avg_rise      n_fall 
+    ##       0.500       2.000
 
 ``` r
 summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
