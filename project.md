@@ -13,7 +13,7 @@ k <- 0.15 # controls how widely the reservation wages are spread
 psi_max <- 0.95
 nu <- 20
 t0 <- nu + 1
-w_min <- 11.5
+w_min <- 11.3
 gamma <- 0.5
 tau <- 5
 lambda <- 0.4
@@ -22,7 +22,7 @@ dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
-K <- 10000
+K <- 15000
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
@@ -420,7 +420,7 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.8314425
+    ## [1] -0.6795121
 
 ``` r
 #stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
@@ -431,16 +431,16 @@ summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3000   33676   61229   54045   73476   85894
+    ##   216.6  5493.9 25577.7 28164.2 45646.9 85727.2
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    5000    7694    8425    8215    9026    9641
+    ##    3026    7304   10710    9414   11404   13845
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0    1749    1724    3257    4241      20
+    ##       0       0    2183    2169    4021    6289      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0   366.5   769.8  1532.0  2764.5
+    ##     0.0   794.7  1572.6  1829.7  2877.4  4785.7
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   11.50   11.50   11.50   11.65   11.80   12.19      21
+    ##   11.30   11.30   11.30   11.31   11.30   11.75      21

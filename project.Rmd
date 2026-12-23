@@ -31,7 +31,7 @@ k <- 0.15 # controls how widely the reservation wages are spread
 psi_max <- 0.95
 nu <- 20
 t0 <- nu + 1
-w_min <- 11.5
+w_min <- 11.3
 gamma <- 0.5
 tau <- 5
 lambda <- 0.4
@@ -40,7 +40,7 @@ dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
-K <- 10000
+K <- 15000
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
