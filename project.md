@@ -373,16 +373,31 @@ sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
 
 ``` r
+par(mfrow = c(2, 1), mar = c(3, 4, 2, 1))
 plot(C, type = "s", col = "#378ADD", lwd = 2,
-     ylim = range(c(C, A, N), na.rm = TRUE, finite = TRUE), 
+     ylim = range(c(C,N), na.rm = TRUE, finite = TRUE), 
+     ylab = "Values", xlab = "Years")
+
+#lines(A, type = "s", col = "red", lwd = 2)
+lines(N, type = "s", col = "#D97706", lwd = 2)
+#lines(R1, type = "s", col = "#000000", lwd = 2)
+legend("topleft", 
+       legend = c("Capital", "Population"), 
+       col = c("#378ADD" ,"#D97706"), 
+       lty = 1, 
+       lwd = 2,
+       cex = 0.6,        # Shrinks text & box size (default is 1)
+       y.intersp = 0.8,  # Tightens vertical spacing between lines
+       seg.len = 1.2)    # Shortens the colored sample lines
+
+plot(R1, type = "s", col = "#000000", lwd = 2,
+     ylim = range(c(R1, A), na.rm = TRUE, finite = TRUE), 
      ylab = "Values", xlab = "Years")
 
 lines(A, type = "s", col = "red", lwd = 2)
-lines(N, type = "s", col = "#D97706", lwd = 2)
-lines(R1, type = "s", col = "#000000", lwd = 2)
 legend("topleft", 
-       legend = c("Capital", "Aspirants", "Reserve Army","Population"), 
-       col = c("#378ADD", "red","#000000" ,"#D97706"), 
+       legend = c("Reserve Army", "Aspirants"), 
+       col = c("#000000" ,"red"), 
        lty = 1, 
        lwd = 2,
        cex = 0.6,        # Shrinks text & box size (default is 1)
