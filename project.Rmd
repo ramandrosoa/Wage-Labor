@@ -34,7 +34,7 @@ t0 <- nu + 1
 w_min <- 11.3
 gamma <- 0.5
 tau <- 5
-lambda <- 0.4
+lambda <- 0.5
 mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
@@ -74,11 +74,20 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
-W <- 3000
+W <- 2500
 kappa <- 0.3
 #theta <- rep(1, T_len)
 Z <- rep(7, T_len)
 ```
+
+
+$$
+L^d(t) = \Big[\frac{(1-\alpha) \cdot \theta(t)\cdot Z(t) \cdot C^{\alpha}}{w(t)} \Big]^{1/\alpha} \cdot \Big[ \frac{1}{a_1 + \theta(t) \cdot a_2} \Big]
+$$
+
+$$
+L^s(w, t)  = \psi(w) \cdot N(t-\nu)
+$$
 
 
 ```{r}
@@ -243,7 +252,8 @@ for (t in (t0+1):T_len) {
   
   #R1[t] <- max(Ls-Ld, 0)
   
-  Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
+  #Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
+  Y <- Z_t*C_prev^(alpha)*(Ld/(a1+theta*a2))^(1-alpha) 
   rho <- Y-w[t]*Ld 
 
   excess <- max(A_prev-W, 0) / W

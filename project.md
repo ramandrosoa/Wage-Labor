@@ -16,7 +16,7 @@ t0 <- nu + 1
 w_min <- 11.3
 gamma <- 0.5
 tau <- 5
-lambda <- 0.4
+lambda <- 0.5
 mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
@@ -61,11 +61,19 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 #W <- seq(1000, by = 20, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
-W <- 3000
+W <- 2500
 kappa <- 0.3
 #theta <- rep(1, T_len)
 Z <- rep(7, T_len)
 ```
+
+$$
+L^d(t) = \Big[\frac{(1-\alpha) \cdot \theta(t)\cdot Z(t) \cdot C^{\alpha}}{w(t)} \Big]^{1/\alpha} \cdot \Big[ \frac{1}{a_1 + \theta(t) \cdot a_2} \Big]
+$$
+
+$$
+L^s(w, t)  = \psi(w) \cdot N(t-\nu)
+$$
 
 ``` r
 func_labor_supply <- function(w, w0, k, psi_max, N_lag) {
@@ -257,7 +265,8 @@ for (t in (t0+1):T_len) {
   
   #R1[t] <- max(Ls-Ld, 0)
   
-  Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
+  #Y <- Z_t*C_prev^(alpha)*Ld^(1-alpha) 
+  Y <- Z_t*C_prev^(alpha)*(Ld/(a1+theta*a2))^(1-alpha) 
   rho <- Y-w[t]*Ld 
 
   excess <- max(A_prev-W, 0) / W
@@ -274,6 +283,2965 @@ for (t in (t0+1):T_len) {
   
 }
 ```
+
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
+    ## Warning in C[t] <- C_prev + s * rho - dep * C_prev + eps - min(xi_C * excess, :
+    ## number of items to replace is not a multiple of replacement length
 
 ``` r
 find_swings <- function(x, thr) {
@@ -420,26 +3388,26 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.6795121
+    ## [1] 0.2617921
 
 ``` r
 stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     112.500   10346.597       0.546       0.562      -0.754         NaN 
+    ##     112.500     553.983       0.626       0.643      -0.923       0.741 
     ##    avg_rise      n_fall 
-    ##       1.984       0.000
+    ##       2.446       1.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     112.500    2183.118       0.813       0.329       0.122       1.000 
+    ##     122.727    3692.481       0.719       0.291      -0.887       1.000 
     ##    avg_rise      n_fall 
-    ##         Inf      11.000
+    ##         Inf      10.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     112.500    2909.108       1.596       0.557       0.540       0.677 
+    ##     122.727    4378.326       0.929       0.664      -0.017       0.984 
     ##    avg_rise      n_fall 
-    ##       2.011       6.000
+    ##    1849.503      10.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
     ##     100.000     932.499       1.000       0.498       0.005       0.333 
@@ -450,17 +3418,17 @@ stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
 summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
 ```
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   216.6  5493.9 25577.7 28164.2 45646.9 85727.2
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    ##    2.885  127.277  986.523 1403.852 2268.803 5762.457
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3026    7304   10710    9414   11404   13845
+    ##     1.0   553.8  3659.8  5069.8 10295.7 14298.8
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0    2183    2169    4021    6289      20
+    ##       0       0       0    3185    6814   16041      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0   794.7  1572.6  1829.7  2877.4  4785.7
+    ##     0.0   108.5  1104.5  1640.2  3356.7  4945.3
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   11.30   11.30   11.30   11.31   11.30   11.75      21
+    ##    11.3    11.3    11.3    11.3    11.3    11.3      21
