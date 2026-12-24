@@ -16,8 +16,8 @@ t0 <- nu + 1
 w_min <- 11.6
 gamma <- 0.5
 tau <- 5
-lambda <- 0.4
-mu <- 0.9
+lambda <- 0.6
+mu <- 0.7
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
@@ -429,51 +429,51 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.7882788
+    ## [1] 0.195172
 
 ``` r
 stats_cycle(C) ; stats_cycle(N)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      90.000    7519.254       0.896       0.525      -0.275       0.504 
+    ##     135.000     366.744       0.959       0.551      -0.121       0.785 
     ##    avg_rise      n_fall 
-    ##       0.995      12.000
+    ##       5.402       3.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      96.429     857.713       1.452       0.457       0.486       0.444 
+    ##     135.000    2483.072       1.364       0.581       0.021       0.775 
     ##    avg_rise      n_fall 
-    ##       0.746       7.000
+    ##       3.575       9.000
 
 ``` r
 stats_cycle(A) ; stats_cycle(R1)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      90.000     857.178       1.512       0.390       1.066       0.862 
+    ##     135.000    2453.143       0.623       0.399      -1.156       1.000 
     ##    avg_rise      n_fall 
-    ##         Inf      13.000
+    ##         Inf       9.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      90.000     330.008       1.227       0.385       0.002       0.911 
+    ##     135.000     732.925       1.346       0.615       0.018       0.778 
     ##    avg_rise      n_fall 
-    ##         Inf       8.000
+    ##       3.664       9.000
 
 ``` r
 summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3000   27257   34792   34343   43035   58928
+    ##   167.9   393.5   621.4   836.6   992.7  4559.2
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3777    5691    6639    6542    7637    8983
+    ##    1394    2918    6029    5073    6726    8432
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0   954.2  2471.6  2092.3  3006.5  4348.9      20
+    ##       0       0    1718    2068    3802    6368      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00   51.61  525.17  604.08  927.36 2287.99
+    ##     0.0   826.5  1733.2  1460.6  1978.2  2330.1
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   11.60   11.60   11.60   11.66   11.60   12.30      21
+    ##    11.6    11.6    11.6    11.6    11.6    11.6      21

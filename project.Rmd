@@ -34,8 +34,8 @@ t0 <- nu + 1
 w_min <- 11.6
 gamma <- 0.5
 tau <- 5
-lambda <- 0.4
-mu <- 0.9
+lambda <- 0.6
+mu <- 0.7
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
