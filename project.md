@@ -59,7 +59,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 ``` r
 #Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
 
-W <- seq(2500, 3000, length.out = T_len)
+W <- seq(2000, 3000, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
 #W <- 2500
 kappa <- 0.3
@@ -429,47 +429,51 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.8039948
+    ## [1] -0.7882788
 
 ``` r
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(N)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      90.000   10023.729       0.734       0.656      -0.636       0.513 
+    ##      90.000    7519.254       0.896       0.525      -0.275       0.504 
     ##    avg_rise      n_fall 
-    ##       1.087      10.000
+    ##       0.995      12.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      90.000    1739.820       1.446       0.357       0.979       0.990 
+    ##      96.429     857.713       1.452       0.457       0.486       0.444 
     ##    avg_rise      n_fall 
-    ##         Inf      11.000
+    ##       0.746       7.000
+
+``` r
+stats_cycle(A) ; stats_cycle(R1)
+```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      90.000    1319.954       1.058       0.454       0.122       0.481 
+    ##      90.000     857.178       1.512       0.390       1.066       0.862 
     ##    avg_rise      n_fall 
-    ##       0.892      10.000
+    ##         Inf      13.000
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000     932.499       1.000       0.498       0.005       0.333 
+    ##      90.000     330.008       1.227       0.385       0.002       0.911 
     ##    avg_rise      n_fall 
-    ##       0.500       2.000
+    ##         Inf       8.000
 
 ``` r
 summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
 ```
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    3000   43321   57864   51366   63526   77523
+    ##    3000   27257   34792   34343   43035   58928
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    4045    5750    7559    7114    8320    9590
+    ##    3777    5691    6639    6542    7637    8983
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##    0.00   31.81 1723.41 2007.52 3182.29 6205.63      20
+    ##     0.0   954.2  2471.6  2092.3  3006.5  4348.9      20
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0     0.0   342.4   531.1  2288.0
+    ##    0.00   51.61  525.17  604.08  927.36 2287.99
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##   11.60   11.60   11.76   11.90   12.15   12.84      21
+    ##   11.60   11.60   11.60   11.66   11.60   12.30      21

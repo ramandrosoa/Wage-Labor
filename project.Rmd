@@ -72,7 +72,7 @@ theta <- rep(1, length.out = T_len)   # automation (declining)
 theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 #Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
 
-W <- seq(2500, 3000, length.out = T_len)
+W <- seq(2000, 3000, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
 #W <- 2500
 kappa <- 0.3
@@ -421,8 +421,13 @@ cor(R1, C, method = "pearson")
 
 
 ```{r}
-stats_cycle(C) ; stats_cycle(A) ; stats_cycle(N) ; stats_cycle(sine)
+stats_cycle(C) ; stats_cycle(N)
 ```
+
+```{r}
+stats_cycle(A) ; stats_cycle(R1)
+```
+
 
 ```{r}
 summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
