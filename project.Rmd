@@ -265,7 +265,7 @@ for (t in (t0+1):T_len) {
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.1*excess
+  d <- dbase + kappa*loss + 0.5*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -421,17 +421,15 @@ cor(R1, C, method = "pearson")
 
 
 ```{r}
-stats_cycle(C) ; stats_cycle(N)
+stats_cycle(C) ; summary(C) ; stats_cycle(N) ; summary(N)
 ```
 
 ```{r}
-stats_cycle(A) ; stats_cycle(R1)
+stats_cycle(A) ; summary(A) ; stats_cycle(R1) ; summary(R1)
 ```
 
 
-```{r}
-summary(C) ; summary(N) ; summary(A) ; summary(R1) ; summary(w)
-```
+
 
 
 
