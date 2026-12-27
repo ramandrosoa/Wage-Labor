@@ -278,7 +278,7 @@ for (t in (t0+1):T_len) {
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.5*excess
+  d <- dbase + kappa*loss + 0.3*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -429,44 +429,44 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.5175372
+    ## [1] -0.7367261
 
 ``` r
 stats_cycle(C) ; summary(C) ; stats_cycle(N) ; summary(N)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     900.000   11302.742       0.753       0.626      -0.418       0.725 
+    ##    1800.000   17221.872       0.818       0.651      -0.713       0.596 
     ##    avg_rise      n_fall 
-    ##     197.561       5.000
+    ##      99.001       1.000
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##    82.51   575.32 19841.41 24348.42 44467.87 84044.48
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##   849.2  3121.3 42254.1 35685.6 59692.5 84917.0
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     105.882    1526.587       0.610       0.524      -1.085       0.907 
+    ##     100.000    1619.950       0.820       0.540      -0.851       0.768 
     ##    avg_rise      n_fall 
-    ##     210.047      11.000
+    ##       6.483       7.000
 
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##    1.329 1813.647 4202.432 3929.446 6082.706 8437.321
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##   178.1  3724.0  5122.6  4935.9  6435.6  8157.8
 
 ``` r
 stats_cycle(A) ; summary(A) ; stats_cycle(R1) ; summary(R1)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     105.882    1599.380       0.747       0.339      -1.060       1.000 
+    ##     100.000    2256.696       0.934       0.370      -0.313       1.000 
     ##    avg_rise      n_fall 
     ##         Inf      15.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##    0.00    0.00   32.57 1725.32 3817.20 6915.84      20
+    ##       0       0    1823    2230    4212    6990      20
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     900.000     363.862       0.675       0.415      -0.964       0.946 
+    ##    1800.000     338.372       1.112       0.288      -0.447       0.868 
     ##    avg_rise      n_fall 
-    ##         Inf       5.000
+    ##      21.440       2.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0   235.2   603.3  1024.5  2360.8
+    ##    0.00    0.00   82.41  568.95 1152.64 2360.81
