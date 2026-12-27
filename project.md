@@ -62,7 +62,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 W <- seq(2000, 4000, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
 #W <- 2500
-kappa <- 0.3
+kappa <- 0.15
 #theta <- rep(1, T_len)
 Z <- rep(7, length.out = T_len)
 ```
@@ -429,44 +429,44 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.7367261
+    ## [1] -0.01017427
 
 ``` r
 stats_cycle(C) ; summary(C) ; stats_cycle(N) ; summary(N)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1800.000   17221.872       0.818       0.651      -0.713       0.596 
+    ##    1800.000    4450.495       0.953       0.583      -0.188         NaN 
     ##    avg_rise      n_fall 
-    ##      99.001       1.000
+    ##     281.583       0.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   849.2  3121.3 42254.1 35685.6 59692.5 84917.0
+    ##   136.6   465.9  2224.7  8075.1 16074.0 38600.5
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000    1619.950       0.820       0.540      -0.851       0.768 
+    ##     100.000    2079.814       0.812       0.571      -0.366       0.937 
     ##    avg_rise      n_fall 
-    ##       6.483       7.000
+    ##      79.548      18.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   178.1  3724.0  5122.6  4935.9  6435.6  8157.8
+    ##   15.73 1248.50 4249.05 4109.30 7187.66 8073.49
 
 ``` r
 stats_cycle(A) ; summary(A) ; stats_cycle(R1) ; summary(R1)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000    2256.696       0.934       0.370      -0.313       1.000 
+    ##      90.000    2313.658       0.641       0.409      -0.850       1.000 
     ##    avg_rise      n_fall 
-    ##         Inf      15.000
+    ##         Inf      19.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0    1823    2230    4212    6990      20
+    ##       0       0    1273    2884    6201    9108      20
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1800.000     338.372       1.112       0.288      -0.447       0.868 
+    ##     100.000     706.011       0.812       0.590      -0.400       0.994 
     ##    avg_rise      n_fall 
-    ##      21.440       2.000
+    ##         Inf      18.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00    0.00   82.41  568.95 1152.64 2360.81
+    ##     0.0   219.3  1151.6  1145.6  1923.0  2634.2
