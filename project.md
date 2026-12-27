@@ -9,20 +9,20 @@ a1 <- 0.4
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.09 # controls how widely the reservation wages are spread
+k <- 0.12 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
-w_min <- 11.6
+w_min <- 11.8
 gamma <- 0.5
 tau <- 5
-lambda <- 0.6
-mu <- 0.7
+lambda <- 0.4
+mu <- 0.9
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
-K <- 9000
+K <- 15000
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
@@ -47,8 +47,8 @@ A[t0] <- 50
 R1[1:t0] <- 0
 
 # exogenous path, should be filled before the loop
-t_start <- 100
-theta_end <- 0.75
+t_start <- 300
+theta_end <- 0.6
 theta <- rep(1, length.out = T_len)   # automation (declining)
 theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 ```
@@ -240,6 +240,7 @@ for (t in (t0+1):T_len) {
   A_prev <- A[t-1]
   theta_t <- theta[t]
   Z_t <- Z[t]
+  W_t <- W[t]
   
   #Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
   #Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
@@ -269,16 +270,16 @@ for (t in (t0+1):T_len) {
   Y <- Z_t*C_prev^(alpha)*(Ld/(a1+theta_t*a2))^(1-alpha) 
   rho <- Y-w[t]*Ld 
 
-  excess <- max(A_prev-W[t], 0) / W
+  excess <- max(A_prev-W_t, 0) / W
   sp <- mu*(rho/w[t])
   C[t] <- C_prev + s*rho - dep*C_prev + eps - min(xi_C*excess, 0.05)*C_prev
-  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W - min(xi_A*excess, 0.05)*A_prev)
+  A[t] <-  max(0, A_prev + sp + lambda*(R1[t-tau]) - gamma*W_t - min(xi_A*excess, 0.05)*A_prev)
   
   #loss <- max(1-C[t]/C[t-om], 0) # flow shortfall
   C_ref <- max(C[max(t0, t-H):t]) # rolling peak
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
-  d <- dbase + kappa*loss + 0.3*excess
+  d <- dbase + kappa*loss + 0.5*excess
   N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
   
 }
@@ -429,44 +430,44 @@ legend("topleft",
 cor(R1, C, method = "pearson")
 ```
 
-    ## [1] -0.01017427
+    ## [1] 0.2199266
 
 ``` r
 stats_cycle(C) ; summary(C) ; stats_cycle(N) ; summary(N)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1800.000    4450.495       0.953       0.583      -0.188         NaN 
+    ##    1800.000    5559.908       0.381       0.739      -2.203         NaN 
     ##    avg_rise      n_fall 
-    ##     281.583       0.000
+    ##   12038.139       0.000
 
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   136.6   465.9  2224.7  8075.1 16074.0 38600.5
+    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
+    ##     3.12    10.96   165.48  7276.31 16741.36 37564.40
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000    2079.814       0.812       0.571      -0.366       0.937 
+    ##     105.882    2612.300       0.567       0.600      -0.941       0.854 
     ##    avg_rise      n_fall 
-    ##      79.548      18.000
+    ##    5112.106       8.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   15.73 1248.50 4249.05 4109.30 7187.66 8073.49
+    ##       1    4999   11013    8823   12756   14245
 
 ``` r
 stats_cycle(A) ; summary(A) ; stats_cycle(R1) ; summary(R1)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      90.000    2313.658       0.641       0.409      -0.850       1.000 
+    ##     105.882    1266.329       0.462       0.414      -2.185       1.000 
     ##    avg_rise      n_fall 
-    ##         Inf      19.000
+    ##         Inf       3.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##       0       0    1273    2884    6201    9108      20
+    ##     0.0     0.0   774.2  2001.7  3779.8 11172.7      20
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.000     706.011       0.812       0.590      -0.400       0.994 
+    ##     105.882     812.592       0.545       0.520      -1.159       0.867 
     ##    avg_rise      n_fall 
-    ##         Inf      18.000
+    ##         Inf      10.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0   219.3  1151.6  1145.6  1923.0  2634.2
+    ##       0    1368    3322    2685    4047    4440
