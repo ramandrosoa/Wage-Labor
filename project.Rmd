@@ -21,7 +21,7 @@ library(brms)
 
 ```{r}
 set.seed(1)
-T_len <- 5000
+T_len <- 6000
 
 a1 <- 0.4      
 a2 <- 0.6      
@@ -227,6 +227,7 @@ for (t in (t0+1):T_len) {
   theta_t <- theta[t]
   Z_t <- Z[t]
   W_t <- W[t]
+  rn_t <- rn[t]
   
   #Ld <- func_labor_demand(alpha, theta_t, Z_t, C_prev, w[t])
   #Ls <- func_labor_supply(w[t], w0, k, psi_max, N_lag)
@@ -266,7 +267,7 @@ for (t in (t0+1):T_len) {
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
   d <- dbase + kappa*loss + 0.5*excess
-  N[t] <- max(N_prev + rn[t]*N_prev*(1-N_prev/K) - d*N_prev, 1)
+  N[t] <- max(N_prev + rn_t*N_prev*(1-N_prev/K) - d*N_prev, 1)
 }
 
 ```
@@ -374,7 +375,7 @@ sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 
 
 ```{r}
-start <- 3000
+start <- 5000
 Nfin  <- N[start:T_len]
 Cfin  <- C[start:T_len]
 R1fin <- R1[start:T_len]
