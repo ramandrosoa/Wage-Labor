@@ -374,7 +374,7 @@ sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 
 
 ```{r}
-start <- 1500
+start <- 1000
 Nfin  <- N[start:T_len]
 Cfin  <- C[start:T_len]
 R1fin <- R1[start:T_len]
@@ -430,11 +430,11 @@ cor(R1fin, Cfin, method = "pearson")
 
 
 ```{r}
-stats_cycle(Cfin) ; summary(Cfin) ; stats_cycle(Nfin) ; summary(Nfin)
+#stats_cycle(Cfin) ; summary(Cfin) ; stats_cycle(Nfin) ; summary(Nfin)
 ```
 
 ```{r}
-stats_cycle(Afin) ; summary(Afin) ; stats_cycle(R1fin) ; summary(R1fin)
+#stats_cycle(Afin) ; summary(Afin) ; stats_cycle(R1fin) ; summary(R1fin)
 ```
 
 

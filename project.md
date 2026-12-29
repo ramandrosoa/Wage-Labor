@@ -381,7 +381,7 @@ sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
 
 ``` r
-start <- 1500
+start <- 1000
 Nfin  <- N[start:T_len]
 Cfin  <- C[start:T_len]
 R1fin <- R1[start:T_len]
@@ -436,44 +436,12 @@ legend("topleft",
 cor(R1fin, Cfin, method = "pearson")
 ```
 
-    ## [1] -0.09749353
+    ## [1] -0.6704849
 
 ``` r
-stats_cycle(Cfin) ; summary(Cfin) ; stats_cycle(Nfin) ; summary(Nfin)
+#stats_cycle(Cfin) ; summary(Cfin) ; stats_cycle(Nfin) ; summary(Nfin)
 ```
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     106.667   14045.472       0.243       0.750      -1.485         NaN 
-    ##    avg_rise      n_fall 
-    ##       0.770       0.000
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   42925   59206   70748   72473   85187  119562
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     106.667    3175.156       0.625       0.853      -1.610       0.535 
-    ##    avg_rise      n_fall 
-    ##       1.654       2.000
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    4927    8416   11468   10848   13333   14442
 
 ``` r
-stats_cycle(Afin) ; summary(Afin) ; stats_cycle(R1fin) ; summary(R1fin)
+#stats_cycle(Afin) ; summary(Afin) ; stats_cycle(R1fin) ; summary(R1fin)
 ```
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     106.667    2631.552       0.476       0.230      -1.854       1.000 
-    ##    avg_rise      n_fall 
-    ##         Inf       1.000
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0   443.4  1852.0  4519.8  5538.7
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     106.667     822.234       0.610       0.700      -1.681       0.773 
-    ##    avg_rise      n_fall 
-    ##       5.401       2.000
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##   389.7  1817.8  2312.7  2244.2  2899.1  4030.4
