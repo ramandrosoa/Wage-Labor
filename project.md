@@ -22,7 +22,7 @@ dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 #rn <- 0.3
-K <- 10000
+K <- 30000
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
@@ -436,44 +436,44 @@ legend("topleft",
 cor(R1fin, Cfin, method = "pearson")
 ```
 
-    ## [1] 0.1384701
+    ## [1] 0.1895344
 
 ``` r
 stats_cycle(Cfin) ; summary(Cfin) ; stats_cycle(Nfin) ; summary(Nfin)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     117.188    6654.755       0.402       0.694      -1.482       0.260 
+    ##      98.684    9183.419       0.524       0.711      -1.203       0.605 
     ##    avg_rise      n_fall 
-    ##       0.375      12.000
+    ##       1.549       7.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##  133397  156375  166111  165788  175360  196351
+    ##   18909   29647   35895   39089   46968   76667
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     117.188     392.549       0.691       0.623      -1.138       0.401 
+    ##      98.684    6727.974       0.482       0.752      -1.864       0.842 
     ##    avg_rise      n_fall 
-    ##       0.689      12.000
+    ##      12.968      11.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    5021    8462    9056    8713    9393    9613
+    ##   406.1 13260.2 22214.9 19151.2 25764.0 28740.9
 
 ``` r
 stats_cycle(Afin) ; summary(Afin) ; stats_cycle(R1fin) ; summary(R1fin)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##      89.286     829.794       0.409       0.471      -1.761       0.997 
+    ##      98.684    1928.135       0.529       0.300      -1.672       1.000 
     ##    avg_rise      n_fall 
-    ##         Inf      14.000
+    ##         Inf      16.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00   11.89 1450.06 1798.54 3503.17 5017.27
+    ##    0.00    0.00   82.41 1832.36 4351.97 6350.56
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1875.000     152.740       0.541       0.181      -2.353       0.943 
+    ##      98.684    2031.300       0.496       0.676      -1.872       0.904 
     ##    avg_rise      n_fall 
-    ##         Inf       5.000
+    ##         Inf      11.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0     0.0   122.6   146.0   950.6
+    ##       0    3468    6239    5394    7477    9022
