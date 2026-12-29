@@ -9,14 +9,14 @@ a1 <- 0.4
 a2 <- 0.6      
 alpha <- 0.3  
 w0 <- 15
-k <- 0.1 # controls how widely the reservation wages are spread
+k <- 0.12 # controls how widely the reservation wages are spread
 psi_max <- 0.8
 nu <- 20
 t0 <- nu + 1
 w_min <- 11.8
 gamma <- 0.5
 tau <- 5
-lambda <- 0.4
+lambda <- 0.2
 mu <- 0.5
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
@@ -58,7 +58,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
 
 ``` r
 rn <- seq(0.2, 0.3, length.out = T_len)
-W <- seq(3000, 4500, length.out = T_len)
+W <- seq(2000, 4000, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
 #W <- 2500
 kappa <- 0.15
@@ -279,7 +279,7 @@ for (t in (t0+1):T_len) {
   loss <- max(1-C[t-om]/C_ref, 0) # stock shortfall
   #d <- min(dbase + kappa*loss, 0.9)
   d <- dbase + kappa*loss + 0.5*excess
-  N[t] <- max(N_prev + rn*N_prev*(1-N_prev/K) - d*N_prev, 1)
+  N[t] <- max(N_prev + rn[t]*N_prev*(1-N_prev/K) - d*N_prev, 1)
 }
 ```
 
@@ -381,7 +381,7 @@ sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
 
 ``` r
-start <- 4000
+start <- 3000
 Nfin  <- N[start:T_len]
 Cfin  <- C[start:T_len]
 R1fin <- R1[start:T_len]
@@ -436,44 +436,44 @@ legend("topleft",
 cor(R1fin, Cfin, method = "pearson")
 ```
 
-    ## [1] -0.4080534
+    ## [1] 0.1384701
 
 ``` r
 stats_cycle(Cfin) ; summary(Cfin) ; stats_cycle(Nfin) ; summary(Nfin)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     115.714   13202.980       0.339       0.690      -1.654       0.210 
+    ##     117.188    6654.755       0.402       0.694      -1.482       0.260 
     ##    avg_rise      n_fall 
-    ##       0.270       5.000
+    ##       0.375      12.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##  174963  185608  199718  198934  211284  226235
+    ##  133397  156375  166111  165788  175360  196351
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     101.250     431.673       0.742       0.675      -1.610       0.282 
+    ##     117.188     392.549       0.691       0.623      -1.138       0.401 
     ##    avg_rise      n_fall 
-    ##       0.411       7.000
+    ##       0.689      12.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    6405    8741    9269    8990    9518    9651
+    ##    5021    8462    9056    8713    9393    9613
 
 ``` r
 stats_cycle(Afin) ; summary(Afin) ; stats_cycle(R1fin) ; summary(R1fin)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     115.714    1936.919       0.465       0.466      -1.465       1.000 
+    ##      89.286     829.794       0.409       0.471      -1.761       0.997 
     ##    avg_rise      n_fall 
-    ##         Inf       6.000
+    ##         Inf      14.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##    0.00   29.59 1427.94 1999.47 4007.38 5460.79
+    ##    0.00   11.89 1450.06 1798.54 3503.17 5017.27
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     810.000     142.908       0.434       0.266      -2.567       0.916 
+    ##    1875.000     152.740       0.541       0.181      -2.353       0.943 
     ##    avg_rise      n_fall 
-    ##         Inf       2.000
+    ##         Inf       5.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##     0.0     0.0     0.0   131.0   193.0   845.9
+    ##     0.0     0.0     0.0   122.6   146.0   950.6
