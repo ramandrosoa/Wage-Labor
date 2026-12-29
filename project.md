@@ -3,7 +3,7 @@ Simulations
 
 ``` r
 set.seed(1)
-T_len <- 2500
+T_len <- 2000
 
 a1 <- 0.4      
 a2 <- 0.6      
@@ -17,12 +17,12 @@ w_min <- 11.8
 gamma <- 0.5
 tau <- 5
 lambda <- 0.4
-mu <- 0.9
+mu <- 0.5
 dep <- 0.1 # capital depreciation
 eps <- rnorm(1, mean = 0, sd = .02)
 sigm <- 0.6
 rn <- 0.3
-K <- 14000
+K <- 15000
 zeta <- 0.01
 eps1 <- 0.01
 eps2 <- 0.01
@@ -57,8 +57,7 @@ theta[t_start+1:T_len] <- seq(1, theta_end, length.out = T_len - t_start +1)[-1]
     ## number of items to replace is not a multiple of replacement length
 
 ``` r
-#Z <- seq(6, by = 0.05, length.out = T_len)      # time varying technology parameter (increasing)
-
+#rn <- seq(0.2, 0.3, length.out = T_len)
 W <- seq(2000, 4000, length.out = T_len)
 #kappa <- seq(0.4, by = 0.1, length.out = T_len )
 #W <- 2500
@@ -382,31 +381,39 @@ sine <- 5000 + 1000 * sin(2 * pi * t / 100) # p = 100, A = 1000, mean = 5000
 ```
 
 ``` r
+start <- 1500
+Nfin  <- N[start:T_len]
+Cfin  <- C[start:T_len]
+R1fin <- R1[start:T_len]
+Afin  <- A[start:T_len]
+```
+
+``` r
 par(mfrow = c(2, 1), mar = c(3, 4, 2, 1))
-plot(C, type = "s", col = "#378ADD", lwd = 2,
-     ylim = range(c(C,N), na.rm = TRUE, finite = TRUE), 
+plot(Cfin, type = "s", col = "#378ADD", lwd = 2,
+     ylim = range(Cfin, na.rm = TRUE, finite = TRUE), 
      ylab = "Values", xlab = "Years")
 
 #lines(A, type = "s", col = "red", lwd = 2)
-lines(N, type = "s", col = "#D97706", lwd = 2)
+#lines(N, type = "s", col = "#D97706", lwd = 2)
 #lines(R1, type = "s", col = "#000000", lwd = 2)
 legend("topleft", 
-       legend = c("Capital", "Population"), 
-       col = c("#378ADD" ,"#D97706"), 
+       legend = c("Capital"), 
+       col = c("#378ADD"), 
        lty = 1, 
        lwd = 2,
        cex = 0.6,        # Shrinks text & box size (default is 1)
        y.intersp = 0.8,  # Tightens vertical spacing between lines
        seg.len = 1.2)    # Shortens the colored sample lines
 
-plot(R1, type = "s", col = "#000000", lwd = 2,
-     ylim = range(c(R1, A), na.rm = TRUE, finite = TRUE), 
+plot(R1fin, type = "s", col = "#000000", lwd = 2,
+     ylim = range(c(R1fin, Afin, Nfin), na.rm = TRUE, finite = TRUE), 
      ylab = "Values", xlab = "Years")
-
-lines(A, type = "s", col = "red", lwd = 2)
+lines(Nfin, type = "s", col = "#D97706", lwd = 2)
+lines(Afin, type = "s", col = "red", lwd = 2)
 legend("topleft", 
-       legend = c("Reserve Army", "Aspirants"), 
-       col = c("#000000" ,"red"), 
+       legend = c("Population", "Reserve Army", "Aspirants"), 
+       col = c( "#D97706", "#000000" ,"red"), 
        lty = 1, 
        lwd = 2,
        cex = 0.6,        # Shrinks text & box size (default is 1)
@@ -414,7 +421,7 @@ legend("topleft",
        seg.len = 1.2)    # Shortens the colored sample lines
 ```
 
-![](project_files/figure-gfm/unnamed-chunk-17-1.png)<!-- -->
+![](project_files/figure-gfm/unnamed-chunk-18-1.png)<!-- -->
 
 - rate_ratio ≈ 1 : rise and fall are equally steep; rate_ratio \< 1 :
   falls are steeper; rate_ratio \> 1 : rises are steeper
@@ -426,47 +433,47 @@ legend("topleft",
   gains, large losses; skew_dx \> 0 : small losses,large gains
 
 ``` r
-cor(R1, C, method = "pearson")
+cor(R1fin, Cfin, method = "pearson")
 ```
 
-    ## [1] 0.02926196
+    ## [1] -0.09749353
 
 ``` r
-stats_cycle(C) ; summary(C) ; stats_cycle(N) ; summary(N)
+stats_cycle(Cfin) ; summary(Cfin) ; stats_cycle(Nfin) ; summary(Nfin)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1152.000    8394.008       0.518       0.725      -1.599         NaN 
+    ##     106.667   14045.472       0.243       0.750      -1.485         NaN 
     ##    avg_rise      n_fall 
-    ##   18070.491       0.000
-
-    ##     Min.  1st Qu.   Median     Mean  3rd Qu.     Max. 
-    ##     3.06    17.16  3000.00 13880.77 26855.94 55237.35
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.174    1806.606       0.634       0.613      -1.201       0.871 
-    ##    avg_rise      n_fall 
-    ##    2394.608      12.000
+    ##       0.770       0.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##       1    4804   10255    8367   11855   13487
+    ##   42925   59206   70748   72473   85187  119562
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     106.667    3175.156       0.625       0.853      -1.610       0.535 
+    ##    avg_rise      n_fall 
+    ##       1.654       2.000
+
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##    4927    8416   11468   10848   13333   14442
 
 ``` r
-stats_cycle(A) ; summary(A) ; stats_cycle(R1) ; summary(R1)
+stats_cycle(Afin) ; summary(Afin) ; stats_cycle(R1fin) ; summary(R1fin)
 ```
 
     ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##     100.174    1090.775       0.471       0.395      -1.835       1.000 
+    ##     106.667    2631.552       0.476       0.230      -1.854       1.000 
     ##    avg_rise      n_fall 
-    ##         Inf      11.000
-
-    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.    NA's 
-    ##     0.0     0.0   661.7  1889.0  3707.5  9592.1      20
-
-    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
-    ##    1152.000     751.312       0.602       0.543      -1.278       0.910 
-    ##    avg_rise      n_fall 
-    ##         Inf      15.000
+    ##         Inf       1.000
 
     ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
-    ##       0    1176    2791    2393    3673    4138
+    ##     0.0     0.0   443.4  1852.0  4519.8  5538.7
+
+    ##      period   amplitude  rate_ratio frac_rising     skew_dx    avg_fall 
+    ##     106.667     822.234       0.610       0.700      -1.681       0.773 
+    ##    avg_rise      n_fall 
+    ##       5.401       2.000
+
+    ##    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+    ##   389.7  1817.8  2312.7  2244.2  2899.1  4030.4
